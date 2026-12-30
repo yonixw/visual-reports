@@ -1,0 +1,4541 @@
+{
+  "title": "Demo web app: what it does",
+  "about": "Yellow: where to look. The arrow and the text cursor: what was pressed and typed. The arrow keys work too.",
+  "version": 2,
+  "sections": [
+    {
+      "id": "bids",
+      "title": "4a. Prices and the line"
+    },
+    {
+      "id": "pickup",
+      "title": "4a. Pickup times"
+    },
+    {
+      "id": "emails",
+      "title": "4a + 4b. Daily and admin emails"
+    },
+    {
+      "id": "weekly",
+      "title": "4b. Weekly packages"
+    },
+    {
+      "id": "invites",
+      "title": "4c. Invites"
+    }
+  ],
+  "images": "report-v2-images",
+  "madeAt": "2026-12-29T18:33:18.473Z",
+  "tests": [
+    {
+      "id": "bid-offer",
+      "section": "bids",
+      "title": "Offer a price to get in line",
+      "checks": "An item with a minimum price asks for an offer. The highest offer is first in line, and the owner sees it.",
+      "setup": [
+        "The oven has a minimum of 20 USD$. Two guests are in line, with 40 and 25."
+      ],
+      "steps": [
+        {
+          "who": "Guest: Dana",
+          "role": "guest",
+          "phase": "Before",
+          "say": "The minimum price is the first of the item’s details, and each offer is next to its avatar. Dana presses “I want this!”.",
+          "url": "http://localhost:3900/i/4f73f78b-2e40-406c-b096-7efe1b9a00be",
+          "focus": [
+            {
+              "x": 123,
+              "y": 500,
+              "w": 492,
+              "h": 49
+            },
+            {
+              "x": 123,
+              "y": 456,
+              "w": 492,
+              "h": 40
+            }
+          ],
+          "cursors": [
+            {
+              "kind": "click",
+              "x": 202,
+              "y": 259
+            }
+          ],
+          "image": "bid-offer-1.webp"
+        },
+        {
+          "who": "Guest: Dana",
+          "role": "guest",
+          "phase": "After",
+          "say": "It asks for her price, and shows the line. She types 45 and presses “I want this!”.",
+          "url": "http://localhost:3900/i/4f73f78b-2e40-406c-b096-7efe1b9a00be",
+          "focus": [
+            {
+              "x": 397,
+              "y": 234,
+              "w": 486,
+              "h": 314
+            }
+          ],
+          "cursors": [
+            {
+              "kind": "type",
+              "x": 640,
+              "y": 358
+            },
+            {
+              "kind": "click",
+              "x": 823,
+              "y": 522
+            }
+          ],
+          "image": "bid-offer-2.webp"
+        },
+        {
+          "who": "Guest: Dana",
+          "role": "guest",
+          "phase": "After",
+          "say": "45 beats 40, so she is #1 right away. The pin on her avatar says she shared a place, so the owner may prefer her.",
+          "url": "http://localhost:3900/i/4f73f78b-2e40-406c-b096-7efe1b9a00be",
+          "focus": [
+            {
+              "x": 123,
+              "y": 332,
+              "w": 228,
+              "h": 58
+            },
+            {
+              "x": 123,
+              "y": 557,
+              "w": 179,
+              "h": 40
+            }
+          ],
+          "cursors": [],
+          "image": "bid-offer-3.webp"
+        },
+        {
+          "who": "Owner of the list",
+          "role": "owner",
+          "phase": "Result",
+          "say": "On the status page the owner sees Dana first with 45, before the 40 and the 25.",
+          "url": "http://localhost:3900/studio/campaigns/0e70a912-014b-4f24-a96b-2fec4314a75c/status",
+          "focus": [
+            {
+              "x": 159,
+              "y": 174,
+              "w": 998,
+              "h": 176
+            }
+          ],
+          "cursors": [],
+          "image": "bid-offer-4.webp"
+        }
+      ],
+      "changes": "The minimum is now the first of the item’s details, and offers are next to the avatars. The button says “Leave spot #1 in line”, and a pin marks who shared a place.",
+      "was": {
+        "version": 1,
+        "number": 1
+      }
+    },
+    {
+      "id": "bid-too-low",
+      "section": "bids",
+      "title": "An offer below the minimum is refused",
+      "checks": "Nobody gets in line for less than the owner’s minimum, and the message says what the minimum is.",
+      "setup": [],
+      "steps": [
+        {
+          "who": "Guest: Dana",
+          "role": "guest",
+          "phase": "Before",
+          "say": "The minimum is 20. Dana types 10 and presses “I want this!”.",
+          "url": "http://localhost:3900/i/4f73f78b-2e40-406c-b096-7efe1b9a00be",
+          "focus": [
+            {
+              "x": 397,
+              "y": 234,
+              "w": 486,
+              "h": 314
+            }
+          ],
+          "cursors": [
+            {
+              "kind": "type",
+              "x": 640,
+              "y": 358
+            },
+            {
+              "kind": "click",
+              "x": 823,
+              "y": 522
+            }
+          ],
+          "image": "bid-too-low-1.webp"
+        },
+        {
+          "who": "Guest: Dana",
+          "role": "guest",
+          "phase": "After",
+          "say": "The dialog stays open and says the minimum, next to the box.",
+          "url": "http://localhost:3900/i/4f73f78b-2e40-406c-b096-7efe1b9a00be",
+          "focus": [
+            {
+              "x": 397,
+              "y": 293,
+              "w": 486,
+              "h": 147
+            }
+          ],
+          "cursors": [],
+          "image": "bid-too-low-2.webp"
+        },
+        {
+          "who": "Owner of the list",
+          "role": "owner",
+          "phase": "Result",
+          "say": "The owner still has only the two people who were there.",
+          "url": "http://localhost:3900/studio/campaigns/0e70a912-014b-4f24-a96b-2fec4314a75c/status",
+          "focus": [
+            {
+              "x": 141,
+              "y": 122,
+              "w": 1016,
+              "h": 536
+            }
+          ],
+          "cursors": [],
+          "image": "bid-too-low-3.webp"
+        }
+      ],
+      "changes": "The price dialog shows the line with its offers, instead of a “price to beat” label.",
+      "was": {
+        "version": 1,
+        "number": 2
+      }
+    },
+    {
+      "id": "bid-raise",
+      "section": "bids",
+      "title": "Raise my price, but never lower it",
+      "checks": "Someone in line can raise their price to move up. A lower price is refused.",
+      "setup": [
+        "Dana is in line with 30, second after the 40."
+      ],
+      "steps": [
+        {
+          "who": "Guest: Dana",
+          "role": "guest",
+          "phase": "Before",
+          "say": "Dana is #2 with 30. She presses “Raise my price”.",
+          "url": "http://localhost:3900/i/4f73f78b-2e40-406c-b096-7efe1b9a00be",
+          "focus": [
+            {
+              "x": 251,
+              "y": 483,
+              "w": 179,
+              "h": 40
+            }
+          ],
+          "cursors": [
+            {
+              "kind": "click",
+              "x": 446,
+              "y": 286
+            }
+          ],
+          "image": "bid-raise-1.webp"
+        },
+        {
+          "who": "Guest: Dana",
+          "role": "guest",
+          "phase": "After",
+          "say": "First she tries a lower price, 25.",
+          "url": "http://localhost:3900/i/4f73f78b-2e40-406c-b096-7efe1b9a00be",
+          "focus": [
+            {
+              "x": 397,
+              "y": 234,
+              "w": 486,
+              "h": 314
+            }
+          ],
+          "cursors": [
+            {
+              "kind": "type",
+              "x": 640,
+              "y": 358
+            },
+            {
+              "kind": "click",
+              "x": 810,
+              "y": 522
+            }
+          ],
+          "image": "bid-raise-2.webp"
+        },
+        {
+          "who": "Guest: Dana",
+          "role": "guest",
+          "phase": "After",
+          "say": "It is refused: her price can only go up from 30. She types 50 instead.",
+          "url": "http://localhost:3900/i/4f73f78b-2e40-406c-b096-7efe1b9a00be",
+          "focus": [
+            {
+              "x": 397,
+              "y": 411,
+              "w": 486,
+              "h": 29
+            }
+          ],
+          "cursors": [
+            {
+              "kind": "type",
+              "x": 640,
+              "y": 346
+            },
+            {
+              "kind": "click",
+              "x": 810,
+              "y": 535
+            }
+          ],
+          "image": "bid-raise-3.webp"
+        },
+        {
+          "who": "Guest: Dana",
+          "role": "guest",
+          "phase": "After",
+          "say": "Now she is #1 with 50.",
+          "url": "http://localhost:3900/i/4f73f78b-2e40-406c-b096-7efe1b9a00be",
+          "focus": [
+            {
+              "x": 123,
+              "y": 332,
+              "w": 228,
+              "h": 58
+            },
+            {
+              "x": 123,
+              "y": 557,
+              "w": 179,
+              "h": 40
+            }
+          ],
+          "cursors": [],
+          "image": "bid-raise-4.webp"
+        },
+        {
+          "who": "Owner of the list",
+          "role": "owner",
+          "phase": "Result",
+          "say": "The owner sees the new price and the new order.",
+          "url": "http://localhost:3900/studio/campaigns/0e70a912-014b-4f24-a96b-2fec4314a75c/status",
+          "focus": [
+            {
+              "x": 159,
+              "y": 174,
+              "w": 998,
+              "h": 176
+            }
+          ],
+          "cursors": [],
+          "image": "bid-raise-5.webp"
+        }
+      ],
+      "changes": "Offers are next to the avatars, in the price dialog too. The button says “Leave spot #… in line”.",
+      "was": {
+        "version": 1,
+        "number": 3
+      }
+    },
+    {
+      "id": "minimum-to-zero",
+      "section": "bids",
+      "title": "Set the minimum to 0, and the item turns free",
+      "checks": "The owner can make an item free later. Offers people already made stop counting, and count again if the minimum comes back.",
+      "setup": [
+        "Dana offered 45 and is #1, before the 40 and the 25."
+      ],
+      "steps": [
+        {
+          "who": "Guest: Dana",
+          "role": "guest",
+          "phase": "Before",
+          "say": "With a minimum of 20, Dana’s 45 makes her #1.",
+          "url": "http://localhost:3900/i/4f73f78b-2e40-406c-b096-7efe1b9a00be",
+          "focus": [
+            {
+              "x": 123,
+              "y": 533,
+              "w": 492,
+              "h": 49
+            },
+            {
+              "x": 123,
+              "y": 199,
+              "w": 492,
+              "h": 40
+            }
+          ],
+          "cursors": [],
+          "image": "minimum-to-zero-1.webp"
+        },
+        {
+          "who": "Owner of the list",
+          "role": "owner",
+          "phase": "After",
+          "say": "The owner opens the oven on the list’s edit page, “Prices and pickup, for this item only”, and types 0. It saves by itself.",
+          "url": "http://localhost:3900/studio/campaigns/0e70a912-014b-4f24-a96b-2fec4314a75c",
+          "focus": [
+            {
+              "x": 240,
+              "y": 368,
+              "w": 295,
+              "h": 121
+            }
+          ],
+          "cursors": [
+            {
+              "kind": "type",
+              "x": 387,
+              "y": 421
+            }
+          ],
+          "image": "minimum-to-zero-2.webp"
+        },
+        {
+          "who": "Guest: Dana",
+          "role": "guest",
+          "phase": "After",
+          "say": "For Dana the oven is now FREE. No prices: the order is only by time now, so she is last. The pin on her avatar says she shared a place, which the owner may prefer.",
+          "url": "http://localhost:3900/i/4f73f78b-2e40-406c-b096-7efe1b9a00be",
+          "focus": [
+            {
+              "x": 123,
+              "y": 236,
+              "w": 492,
+              "h": 38
+            },
+            {
+              "x": 123,
+              "y": 503,
+              "w": 492,
+              "h": 40
+            }
+          ],
+          "cursors": [],
+          "image": "minimum-to-zero-3.webp"
+        },
+        {
+          "who": "Owner of the list",
+          "role": "owner",
+          "phase": "After",
+          "say": "The owner types 20 again.",
+          "url": "http://localhost:3900/studio/campaigns/0e70a912-014b-4f24-a96b-2fec4314a75c",
+          "focus": [
+            {
+              "x": 240,
+              "y": 368,
+              "w": 295,
+              "h": 121
+            }
+          ],
+          "cursors": [
+            {
+              "kind": "type",
+              "x": 387,
+              "y": 421
+            }
+          ],
+          "image": "minimum-to-zero-4.webp"
+        },
+        {
+          "who": "Guest: Dana",
+          "role": "guest",
+          "phase": "Result",
+          "say": "The minimum is 20 again, and everyone’s offers count again: 45, 40 and 25.",
+          "url": "http://localhost:3900/i/4f73f78b-2e40-406c-b096-7efe1b9a00be",
+          "focus": [
+            {
+              "x": 123,
+              "y": 533,
+              "w": 492,
+              "h": 49
+            },
+            {
+              "x": 123,
+              "y": 199,
+              "w": 492,
+              "h": 40
+            }
+          ],
+          "cursors": [],
+          "image": "minimum-to-zero-5.webp"
+        }
+      ],
+      "changes": "When the item turns free, the order is only by time. Distance doesn’t count anymore, so Dana is last instead of first.",
+      "was": {
+        "version": 1,
+        "number": 5
+      }
+    },
+    {
+      "id": "price-modes",
+      "section": "bids",
+      "title": "Which prices guests see, next to the avatars",
+      "checks": "The owner chooses what guests see of each other’s prices: everyone’s, only the price to beat, or none. The owner always sees all.",
+      "setup": [
+        "Dana is in line for the oven with 30, between 40 and 25."
+      ],
+      "steps": [
+        {
+          "who": "Guest: Dana",
+          "role": "guest",
+          "phase": "Before",
+          "say": "The sample list shows “Everyone’s prices”: Dana sees 40, 30 and 25.",
+          "url": "http://localhost:3900/i/4f73f78b-2e40-406c-b096-7efe1b9a00be",
+          "focus": [
+            {
+              "x": 123,
+              "y": 533,
+              "w": 492,
+              "h": 49
+            },
+            {
+              "x": 123,
+              "y": 199,
+              "w": 492,
+              "h": 40
+            }
+          ],
+          "cursors": [],
+          "image": "price-modes-1.webp"
+        },
+        {
+          "who": "Owner of the list",
+          "role": "owner",
+          "phase": "After",
+          "say": "On the list’s edit page, “Prices and pickup”, the owner picks “Only the price to beat”.",
+          "url": "http://localhost:3900/studio/campaigns/0e70a912-014b-4f24-a96b-2fec4314a75c",
+          "focus": [
+            {
+              "x": 173,
+              "y": 308,
+              "w": 317,
+              "h": 77
+            }
+          ],
+          "cursors": [
+            {
+              "kind": "type",
+              "x": 332,
+              "y": 360
+            }
+          ],
+          "image": "price-modes-2.webp"
+        },
+        {
+          "who": "Guest: Dana",
+          "role": "guest",
+          "phase": "After",
+          "say": "Dana sees the first one’s price, which is the one to beat, and her own. The others are gone.",
+          "url": "http://localhost:3900/i/4f73f78b-2e40-406c-b096-7efe1b9a00be",
+          "focus": [
+            {
+              "x": 123,
+              "y": 533,
+              "w": 492,
+              "h": 49
+            },
+            {
+              "x": 123,
+              "y": 199,
+              "w": 492,
+              "h": 40
+            }
+          ],
+          "cursors": [],
+          "image": "price-modes-3.webp"
+        },
+        {
+          "who": "Owner of the list",
+          "role": "owner",
+          "phase": "After",
+          "say": "The owner picks “No prices”.",
+          "url": "http://localhost:3900/studio/campaigns/0e70a912-014b-4f24-a96b-2fec4314a75c",
+          "focus": [
+            {
+              "x": 173,
+              "y": 308,
+              "w": 317,
+              "h": 77
+            }
+          ],
+          "cursors": [
+            {
+              "kind": "type",
+              "x": 332,
+              "y": 360
+            }
+          ],
+          "image": "price-modes-4.webp"
+        },
+        {
+          "who": "Guest: Dana",
+          "role": "guest",
+          "phase": "After",
+          "say": "Now Dana sees only the minimum and her own price.",
+          "url": "http://localhost:3900/i/4f73f78b-2e40-406c-b096-7efe1b9a00be",
+          "focus": [
+            {
+              "x": 123,
+              "y": 533,
+              "w": 492,
+              "h": 49
+            },
+            {
+              "x": 123,
+              "y": 199,
+              "w": 492,
+              "h": 40
+            }
+          ],
+          "cursors": [],
+          "image": "price-modes-5.webp"
+        },
+        {
+          "who": "Owner of the list",
+          "role": "owner",
+          "phase": "Result",
+          "say": "The owner sees every price, whatever guests see.",
+          "url": "http://localhost:3900/studio/campaigns/0e70a912-014b-4f24-a96b-2fec4314a75c/status",
+          "focus": [
+            {
+              "x": 141,
+              "y": 86,
+              "w": 1016,
+              "h": 634
+            }
+          ],
+          "cursors": [],
+          "image": "price-modes-6.webp"
+        }
+      ],
+      "changes": "No more labels: the prices guests may see are next to the avatars. Your own is always there.",
+      "was": {
+        "version": 1,
+        "number": 6
+      }
+    },
+    {
+      "id": "price-settings",
+      "section": "bids",
+      "title": "Settings for the whole list, and for one item",
+      "checks": "Minimum price, currency name and pickup length are set once for the list. One item can have its own.",
+      "setup": [],
+      "steps": [
+        {
+          "who": "Owner of the list",
+          "role": "owner",
+          "phase": "Before",
+          "say": "On the list’s edit page the owner sets a minimum of 10, the currency “EUR” and a pickup length of 3 hours, for every item.",
+          "url": "http://localhost:3900/studio/campaigns/0e70a912-014b-4f24-a96b-2fec4314a75c",
+          "focus": [
+            {
+              "x": 173,
+              "y": 308,
+              "w": 967,
+              "h": 206
+            }
+          ],
+          "cursors": [
+            {
+              "kind": "type",
+              "x": 332,
+              "y": 360
+            },
+            {
+              "kind": "type",
+              "x": 657,
+              "y": 360
+            },
+            {
+              "kind": "type",
+              "x": 982,
+              "y": 360
+            }
+          ],
+          "image": "price-settings-1.webp"
+        },
+        {
+          "who": "Guest: Dana",
+          "role": "guest",
+          "phase": "After",
+          "say": "The red novel was free. For Dana it now has the list’s minimum: 10 EUR.",
+          "url": "http://localhost:3900/i/065f5989-946b-43c8-97b2-f8abe0fff774",
+          "focus": [
+            {
+              "x": 123,
+              "y": 407,
+              "w": 492,
+              "h": 49
+            }
+          ],
+          "cursors": [],
+          "image": "price-settings-2.webp"
+        },
+        {
+          "who": "Owner of the list",
+          "role": "owner",
+          "phase": "After",
+          "say": "For the red novel alone, the owner types a minimum of 3. What is left empty stays as the list.",
+          "url": "http://localhost:3900/studio/campaigns/0e70a912-014b-4f24-a96b-2fec4314a75c",
+          "focus": [
+            {
+              "x": 240,
+              "y": 344,
+              "w": 900,
+              "h": 230
+            }
+          ],
+          "cursors": [
+            {
+              "kind": "type",
+              "x": 387,
+              "y": 420
+            }
+          ],
+          "image": "price-settings-3.webp"
+        },
+        {
+          "who": "Guest: Dana",
+          "role": "guest",
+          "phase": "After",
+          "say": "The red novel now starts at 3 EUR.",
+          "url": "http://localhost:3900/i/065f5989-946b-43c8-97b2-f8abe0fff774",
+          "focus": [
+            {
+              "x": 123,
+              "y": 407,
+              "w": 492,
+              "h": 49
+            }
+          ],
+          "cursors": [],
+          "image": "price-settings-4.webp"
+        },
+        {
+          "who": "Guest: Dana",
+          "role": "guest",
+          "phase": "Result",
+          "say": "The book next to it still has the list’s 10 EUR.",
+          "url": "http://localhost:3900/i/8d42388a-6c41-4dec-91b6-59111b89a6d6",
+          "focus": [
+            {
+              "x": 123,
+              "y": 407,
+              "w": 492,
+              "h": 49
+            }
+          ],
+          "cursors": [],
+          "image": "price-settings-5.webp"
+        }
+      ],
+      "changes": "The minimum price is shown as the first of the item’s details.",
+      "was": {
+        "version": 1,
+        "number": 7
+      }
+    },
+    {
+      "id": "remove-low-prices",
+      "section": "bids",
+      "title": "Remove low prices",
+      "checks": "The owner takes everyone who offered less than a price out of the line in one go, and they get an email. Someone the owner moved to first stays, even with a low price.",
+      "setup": [
+        "Five people are in line for the oven: Maya 21 (the owner moved her to first), Dana 45, a guest with 40, a guest with 25, and Noam with 22."
+      ],
+      "steps": [
+        {
+          "who": "Guest: Noam",
+          "role": "guest",
+          "phase": "Before",
+          "say": "Noam is last in line, with 22.",
+          "url": "http://localhost:3900/i/4f73f78b-2e40-406c-b096-7efe1b9a00be",
+          "focus": [
+            {
+              "x": 123,
+              "y": 237,
+              "w": 231,
+              "h": 58
+            },
+            {
+              "x": 123,
+              "y": 462,
+              "w": 492,
+              "h": 81
+            }
+          ],
+          "cursors": [],
+          "image": "remove-low-prices-1.webp"
+        },
+        {
+          "who": "Owner of the list",
+          "role": "owner",
+          "phase": "Before",
+          "say": "The owner sees five people: Maya is first because the owner moved her there, the rest go by price. The owner presses “Remove low prices”.",
+          "url": "http://localhost:3900/studio/campaigns/0e70a912-014b-4f24-a96b-2fec4314a75c/status",
+          "focus": [
+            {
+              "x": 141,
+              "y": 126,
+              "w": 1016,
+              "h": 594
+            }
+          ],
+          "cursors": [
+            {
+              "kind": "click",
+              "x": 1004,
+              "y": 106
+            }
+          ],
+          "image": "remove-low-prices-2.webp"
+        },
+        {
+          "who": "Owner of the list",
+          "role": "owner",
+          "phase": "After",
+          "say": "The owner types 35 as the lowest price that stays. It says who stays anyway, and that 2 of 5 will leave.",
+          "url": "http://localhost:3900/studio/campaigns/0e70a912-014b-4f24-a96b-2fec4314a75c/status",
+          "focus": [
+            {
+              "x": 397,
+              "y": 354,
+              "w": 486,
+              "h": 46
+            },
+            {
+              "x": 397,
+              "y": 404,
+              "w": 486,
+              "h": 32
+            }
+          ],
+          "cursors": [
+            {
+              "kind": "type",
+              "x": 640,
+              "y": 331
+            },
+            {
+              "kind": "click",
+              "x": 795,
+              "y": 477
+            }
+          ],
+          "image": "remove-low-prices-3.webp"
+        },
+        {
+          "who": "Owner of the list",
+          "role": "owner",
+          "phase": "After",
+          "say": "Three are left: Maya (21, moved to first by the owner), Dana with 45 and the guest with 40.",
+          "url": "http://localhost:3900/studio/campaigns/0e70a912-014b-4f24-a96b-2fec4314a75c/status",
+          "focus": [
+            {
+              "x": 141,
+              "y": 86,
+              "w": 1016,
+              "h": 634
+            }
+          ],
+          "cursors": [],
+          "image": "remove-low-prices-4.webp"
+        },
+        {
+          "who": "Guest: Noam",
+          "role": "guest",
+          "phase": "After",
+          "say": "Noam is out of the line. He can ask again with a higher price.",
+          "url": "http://localhost:3900/i/4f73f78b-2e40-406c-b096-7efe1b9a00be",
+          "focus": [
+            {
+              "x": 123,
+              "y": 258,
+              "w": 159,
+              "h": 58
+            },
+            {
+              "x": 123,
+              "y": 483,
+              "w": 492,
+              "h": 40
+            }
+          ],
+          "cursors": [],
+          "image": "remove-low-prices-5.webp"
+        },
+        {
+          "who": "Test email outbox",
+          "role": "mail",
+          "phase": "Result",
+          "say": "Noam got an email that he is out because of a low price, without any numbers, and that he can ask again.",
+          "url": "http://localhost:8982/",
+          "focus": [
+            {
+              "x": 268,
+              "y": 117,
+              "w": 744,
+              "h": 547
+            }
+          ],
+          "cursors": [],
+          "image": "remove-low-prices-6.webp"
+        }
+      ],
+      "changes": "People taken out get an email, without numbers. Before, nobody was told.",
+      "was": {
+        "version": 1,
+        "number": 8
+      }
+    },
+    {
+      "id": "near-first",
+      "section": "bids",
+      "title": "Same price: whoever asked first goes first",
+      "checks": "The order is price, then time. A pin next to the avatar says who shared a place, since the owner may prefer someone nearby. An address is found on the map without Google.",
+      "setup": [
+        "Maya and Noam both offered 50 for the oven. Maya asked first, but told no place. Noam is in Herzliya, about 11 km away."
+      ],
+      "steps": [
+        {
+          "who": "Guest: Maya",
+          "role": "guest",
+          "phase": "Before",
+          "say": "Maya is #1: she asked before Noam. Noam has a pin, and under the line it says what it means.",
+          "url": "http://localhost:3900/i/4f73f78b-2e40-406c-b096-7efe1b9a00be",
+          "focus": [
+            {
+              "x": 123,
+              "y": 333,
+              "w": 492,
+              "h": 81
+            },
+            {
+              "x": 123,
+              "y": 417,
+              "w": 492,
+              "h": 29
+            }
+          ],
+          "cursors": [],
+          "image": "near-first-1.webp"
+        },
+        {
+          "who": "Guest: Maya",
+          "role": "guest",
+          "phase": "After",
+          "say": "On the list’s page Maya opens “Edit your note”, types an address and presses “Find on the map”.",
+          "url": "http://localhost:3900/c/0e70a912-014b-4f24-a96b-2fec4314a75c",
+          "focus": [
+            {
+              "x": 397,
+              "y": 364,
+              "w": 486,
+              "h": 78
+            }
+          ],
+          "cursors": [
+            {
+              "kind": "type",
+              "x": 640,
+              "y": 417
+            },
+            {
+              "kind": "click",
+              "x": 475,
+              "y": 466
+            }
+          ],
+          "image": "near-first-2.webp"
+        },
+        {
+          "who": "Guest: Maya",
+          "role": "guest",
+          "phase": "After",
+          "say": "OpenStreetMap found places. She picks the first one.",
+          "url": "http://localhost:3900/c/0e70a912-014b-4f24-a96b-2fec4314a75c",
+          "focus": [
+            {
+              "x": 397,
+              "y": 315,
+              "w": 486,
+              "h": 372
+            }
+          ],
+          "cursors": [
+            {
+              "kind": "click",
+              "x": 640,
+              "y": 355
+            }
+          ],
+          "image": "near-first-3.webp"
+        },
+        {
+          "who": "Guest: Maya",
+          "role": "guest",
+          "phase": "After",
+          "say": "It is on her map as an area, not an exact point. She saves.",
+          "url": "http://localhost:3900/c/0e70a912-014b-4f24-a96b-2fec4314a75c",
+          "focus": [
+            {
+              "x": 397,
+              "y": 345,
+              "w": 486,
+              "h": 288
+            }
+          ],
+          "cursors": [
+            {
+              "kind": "click",
+              "x": 846,
+              "y": 662
+            }
+          ],
+          "image": "near-first-4.webp"
+        },
+        {
+          "who": "Guest: Maya",
+          "role": "guest",
+          "phase": "After",
+          "say": "Maya has a pin too. The order is the same.",
+          "url": "http://localhost:3900/i/4f73f78b-2e40-406c-b096-7efe1b9a00be",
+          "focus": [
+            {
+              "x": 123,
+              "y": 370,
+              "w": 179,
+              "h": 40
+            }
+          ],
+          "cursors": [],
+          "image": "near-first-5.webp"
+        },
+        {
+          "who": "Owner of the list",
+          "role": "owner",
+          "phase": "Result",
+          "say": "Only the owner sees how far each one is.",
+          "url": "http://localhost:3900/studio/campaigns/0e70a912-014b-4f24-a96b-2fec4314a75c/status",
+          "focus": [
+            {
+              "x": 159,
+              "y": 174,
+              "w": 998,
+              "h": 176
+            },
+            {
+              "x": 159,
+              "y": 341,
+              "w": 998,
+              "h": 176
+            }
+          ],
+          "cursors": [],
+          "image": "near-first-6.webp"
+        }
+      ],
+      "changes": "The nearer person no longer goes first: at the same price only time counts. A pin shows who shared a place.",
+      "was": {
+        "version": 1,
+        "number": 9
+      }
+    },
+    {
+      "id": "sort-by-place",
+      "section": "bids",
+      "title": "The owner can sort the line by place",
+      "checks": "A checkbox on the status page shows the nearest people first. It is off by default, only for the owner, and changes nobody’s place in line.",
+      "setup": [
+        "Maya, Noam and Dana want the round chair, in this order. Maya told no place, Noam is 11 km away and Dana is near."
+      ],
+      "steps": [
+        {
+          "who": "Owner of the list",
+          "role": "owner",
+          "phase": "Before",
+          "say": "By time: Maya, Noam, Dana.",
+          "url": "http://localhost:3900/studio/campaigns/0e70a912-014b-4f24-a96b-2fec4314a75c/status",
+          "focus": [
+            {
+              "x": 141,
+              "y": 149,
+              "w": 1016,
+              "h": 539
+            }
+          ],
+          "cursors": [],
+          "image": "sort-by-place-1.webp"
+        },
+        {
+          "who": "Owner of the list",
+          "role": "owner",
+          "phase": "After",
+          "say": "The owner turns on “Sort by place, then time” at the top.",
+          "url": "http://localhost:3900/studio/campaigns/0e70a912-014b-4f24-a96b-2fec4314a75c/status",
+          "focus": [
+            {
+              "x": 123,
+              "y": 244,
+              "w": 215,
+              "h": 32
+            }
+          ],
+          "cursors": [
+            {
+              "kind": "click",
+              "x": 140,
+              "y": 260
+            }
+          ],
+          "image": "sort-by-place-2.webp"
+        },
+        {
+          "who": "Owner of the list",
+          "role": "owner",
+          "phase": "After",
+          "say": "Dana is on top as the nearest, still marked as #3.",
+          "url": "http://localhost:3900/studio/campaigns/0e70a912-014b-4f24-a96b-2fec4314a75c/status",
+          "focus": [
+            {
+              "x": 141,
+              "y": 149,
+              "w": 1016,
+              "h": 539
+            }
+          ],
+          "cursors": [],
+          "image": "sort-by-place-3.webp"
+        },
+        {
+          "who": "Guest: Dana",
+          "role": "guest",
+          "phase": "Result",
+          "say": "For guests nothing changed: Dana is #3.",
+          "url": "http://localhost:3900/i/a945ea6d-048d-4347-859e-34b954104248",
+          "focus": [
+            {
+              "x": 123,
+              "y": 370,
+              "w": 492,
+              "h": 40
+            }
+          ],
+          "cursors": [],
+          "image": "sort-by-place-4.webp"
+        }
+      ]
+    },
+    {
+      "id": "raise-minimum",
+      "section": "bids",
+      "title": "The owner raises the minimum, and some people offered less",
+      "checks": "Nobody is thrown out automatically. The owner and the person are told, and the person can raise their price.",
+      "setup": [
+        "Dana is in line for the oven with 30, between a guest with 40 and a guest with 25. The minimum is 20."
+      ],
+      "steps": [
+        {
+          "who": "Owner of the list",
+          "role": "owner",
+          "phase": "Before",
+          "say": "On the list’s edit page the owner raises the oven’s minimum to 35.",
+          "url": "http://localhost:3900/studio/campaigns/0e70a912-014b-4f24-a96b-2fec4314a75c",
+          "focus": [
+            {
+              "x": 240,
+              "y": 368,
+              "w": 295,
+              "h": 121
+            }
+          ],
+          "cursors": [
+            {
+              "kind": "type",
+              "x": 387,
+              "y": 421
+            }
+          ],
+          "image": "raise-minimum-1.webp"
+        },
+        {
+          "who": "Owner of the list",
+          "role": "owner",
+          "phase": "After",
+          "say": "The status page says two people are under the minimum, and marks them. “Remove low prices” takes them out.",
+          "url": "http://localhost:3900/studio/campaigns/0e70a912-014b-4f24-a96b-2fec4314a75c/status",
+          "focus": [
+            {
+              "x": 141,
+              "y": 103,
+              "w": 1016,
+              "h": 29
+            },
+            {
+              "x": 159,
+              "y": 501,
+              "w": 998,
+              "h": 176
+            }
+          ],
+          "cursors": [],
+          "image": "raise-minimum-2.webp"
+        },
+        {
+          "who": "Guest: Dana",
+          "role": "guest",
+          "phase": "After",
+          "say": "Dana is still in line. Her page says her price is under the new minimum, and she presses “Raise my price”.",
+          "url": "http://localhost:3900/i/4f73f78b-2e40-406c-b096-7efe1b9a00be",
+          "focus": [
+            {
+              "x": 123,
+              "y": 519,
+              "w": 492,
+              "h": 56
+            }
+          ],
+          "cursors": [
+            {
+              "kind": "click",
+              "x": 446,
+              "y": 233
+            }
+          ],
+          "image": "raise-minimum-3.webp"
+        },
+        {
+          "who": "Guest: Dana",
+          "role": "guest",
+          "phase": "After",
+          "say": "She types 50.",
+          "url": "http://localhost:3900/i/4f73f78b-2e40-406c-b096-7efe1b9a00be",
+          "focus": [
+            {
+              "x": 397,
+              "y": 234,
+              "w": 486,
+              "h": 314
+            }
+          ],
+          "cursors": [
+            {
+              "kind": "type",
+              "x": 640,
+              "y": 358
+            },
+            {
+              "kind": "click",
+              "x": 810,
+              "y": 522
+            }
+          ],
+          "image": "raise-minimum-4.webp"
+        },
+        {
+          "who": "Guest: Dana",
+          "role": "guest",
+          "phase": "After",
+          "say": "She is #1, and the note is gone.",
+          "url": "http://localhost:3900/i/4f73f78b-2e40-406c-b096-7efe1b9a00be",
+          "focus": [
+            {
+              "x": 123,
+              "y": 332,
+              "w": 228,
+              "h": 58
+            },
+            {
+              "x": 123,
+              "y": 557,
+              "w": 492,
+              "h": 40
+            }
+          ],
+          "cursors": [],
+          "image": "raise-minimum-5.webp"
+        },
+        {
+          "who": "Owner of the list",
+          "role": "owner",
+          "phase": "Result",
+          "say": "One person is left under the minimum.",
+          "url": "http://localhost:3900/studio/campaigns/0e70a912-014b-4f24-a96b-2fec4314a75c/status",
+          "focus": [
+            {
+              "x": 141,
+              "y": 108,
+              "w": 1016,
+              "h": 29
+            }
+          ],
+          "cursors": [],
+          "image": "raise-minimum-6.webp"
+        }
+      ]
+    },
+    {
+      "id": "leave-line",
+      "section": "bids",
+      "title": "Leave the line and start over",
+      "checks": "Leaving asks first, and drops the price and the pickup times. This is the only way to lower a price.",
+      "setup": [
+        "Dana is #1 for the oven with 45, and suggested a pickup time."
+      ],
+      "steps": [
+        {
+          "who": "Guest: Dana",
+          "role": "guest",
+          "phase": "Before",
+          "say": "The button says what it does: “Leave spot #1 in line”. Dana presses it.",
+          "url": "http://localhost:3900/i/4f73f78b-2e40-406c-b096-7efe1b9a00be",
+          "focus": [
+            {
+              "x": 123,
+              "y": 311,
+              "w": 179,
+              "h": 40
+            },
+            {
+              "x": 123,
+              "y": 445,
+              "w": 492,
+              "h": 271
+            }
+          ],
+          "cursors": [
+            {
+              "kind": "click",
+              "x": 237,
+              "y": 114
+            }
+          ],
+          "image": "leave-line-1.webp"
+        },
+        {
+          "who": "Guest: Dana",
+          "role": "guest",
+          "phase": "After",
+          "say": "It asks first, with what she loses in bold: her price and her pickup times.",
+          "url": "http://localhost:3900/i/4f73f78b-2e40-406c-b096-7efe1b9a00be",
+          "focus": [
+            {
+              "x": 397,
+              "y": 330,
+              "w": 486,
+              "h": 56
+            }
+          ],
+          "cursors": [
+            {
+              "kind": "click",
+              "x": 813,
+              "y": 427
+            }
+          ],
+          "image": "leave-line-2.webp"
+        },
+        {
+          "who": "Guest: Dana",
+          "role": "guest",
+          "phase": "After",
+          "say": "She is out, and her pickup time is gone.",
+          "url": "http://localhost:3900/i/4f73f78b-2e40-406c-b096-7efe1b9a00be",
+          "focus": [
+            {
+              "x": 123,
+              "y": 332,
+              "w": 159,
+              "h": 58
+            },
+            {
+              "x": 123,
+              "y": 557,
+              "w": 492,
+              "h": 40
+            }
+          ],
+          "cursors": [],
+          "image": "leave-line-3.webp"
+        },
+        {
+          "who": "Owner of the list",
+          "role": "owner",
+          "phase": "After",
+          "say": "The owner sees only the two others.",
+          "url": "http://localhost:3900/studio/campaigns/0e70a912-014b-4f24-a96b-2fec4314a75c/status",
+          "focus": [
+            {
+              "x": 141,
+              "y": 122,
+              "w": 1016,
+              "h": 536
+            }
+          ],
+          "cursors": [],
+          "image": "leave-line-4.webp"
+        },
+        {
+          "who": "Guest: Dana",
+          "role": "guest",
+          "phase": "After",
+          "say": "Coming back starts over: she can offer less now, 30.",
+          "url": "http://localhost:3900/i/4f73f78b-2e40-406c-b096-7efe1b9a00be",
+          "focus": [
+            {
+              "x": 397,
+              "y": 234,
+              "w": 486,
+              "h": 314
+            }
+          ],
+          "cursors": [
+            {
+              "kind": "type",
+              "x": 640,
+              "y": 358
+            },
+            {
+              "kind": "click",
+              "x": 823,
+              "y": 522
+            }
+          ],
+          "image": "leave-line-5.webp"
+        },
+        {
+          "who": "Guest: Dana",
+          "role": "guest",
+          "phase": "Result",
+          "say": "She is #2 with 30, with no pickup times.",
+          "url": "http://localhost:3900/i/4f73f78b-2e40-406c-b096-7efe1b9a00be",
+          "focus": [
+            {
+              "x": 251,
+              "y": 225,
+              "w": 179,
+              "h": 40
+            },
+            {
+              "x": 123,
+              "y": 359,
+              "w": 492,
+              "h": 196
+            }
+          ],
+          "cursors": [],
+          "image": "leave-line-6.webp"
+        }
+      ],
+      "changes": "The button says “Leave spot #1 in line”. The question has price and pickup times in bold, and ends with “you start over, last in line”.",
+      "was": {
+        "version": 1,
+        "number": 11
+      }
+    },
+    {
+      "id": "open-scheduling",
+      "section": "pickup",
+      "title": "Open pickup scheduling for an item",
+      "checks": "Guests can suggest pickup times only once the owner opens it. The first in line gets an email.",
+      "setup": [
+        "Dana is first in line for the round chair."
+      ],
+      "steps": [
+        {
+          "who": "Guest: Dana",
+          "role": "guest",
+          "phase": "Before",
+          "say": "Dana is #1, but has nowhere to suggest a time.",
+          "url": "http://localhost:3900/i/a945ea6d-048d-4347-859e-34b954104248",
+          "focus": [
+            {
+              "x": 102,
+              "y": 122,
+              "w": 534,
+              "h": 536
+            }
+          ],
+          "cursors": [],
+          "image": "open-scheduling-1.webp"
+        },
+        {
+          "who": "Owner of the list",
+          "role": "owner",
+          "phase": "After",
+          "say": "The owner presses “Start pickup scheduling”, with a green play icon, on the round chair.",
+          "url": "http://localhost:3900/studio/campaigns/0e70a912-014b-4f24-a96b-2fec4314a75c/status",
+          "focus": [
+            {
+              "x": 141,
+              "y": 370,
+              "w": 1016,
+              "h": 40
+            }
+          ],
+          "cursors": [
+            {
+              "kind": "click",
+              "x": 951,
+              "y": 390
+            }
+          ],
+          "image": "open-scheduling-2.webp"
+        },
+        {
+          "who": "Owner of the list",
+          "role": "owner",
+          "phase": "After",
+          "say": "The button turned into “Stop pickup scheduling”, with a red stop icon.",
+          "url": "http://localhost:3900/studio/campaigns/0e70a912-014b-4f24-a96b-2fec4314a75c/status",
+          "focus": [
+            {
+              "x": 839,
+              "y": 340,
+              "w": 226,
+              "h": 40
+            }
+          ],
+          "cursors": [],
+          "image": "open-scheduling-3.webp"
+        },
+        {
+          "who": "Guest: Dana",
+          "role": "guest",
+          "phase": "After",
+          "say": "Dana can suggest a pickup time now.",
+          "url": "http://localhost:3900/i/a945ea6d-048d-4347-859e-34b954104248",
+          "focus": [
+            {
+              "x": 123,
+              "y": 293,
+              "w": 492,
+              "h": 196
+            }
+          ],
+          "cursors": [],
+          "image": "open-scheduling-4.webp"
+        },
+        {
+          "who": "Test email outbox",
+          "role": "mail",
+          "phase": "Result",
+          "say": "And she got an email that it is her turn.",
+          "url": "http://localhost:8982/",
+          "focus": [
+            {
+              "x": 268,
+              "y": 105,
+              "w": 744,
+              "h": 587
+            }
+          ],
+          "cursors": [],
+          "image": "open-scheduling-5.webp"
+        }
+      ],
+      "changes": "The “Scheduling pickups” tag is gone. The button has a green play or a red stop icon.",
+      "was": {
+        "version": 1,
+        "number": 12
+      }
+    },
+    {
+      "id": "open-all",
+      "section": "pickup",
+      "title": "Open and close scheduling for the whole list",
+      "checks": "One button starts, or stops, pickup scheduling on every item.",
+      "setup": [
+        "Dana is first in line for the round chair and the red novel."
+      ],
+      "steps": [
+        {
+          "who": "Owner of the list",
+          "role": "owner",
+          "phase": "Before",
+          "say": "At the top of the status page the owner presses “Start for all items”.",
+          "url": "http://localhost:3900/studio/campaigns/0e70a912-014b-4f24-a96b-2fec4314a75c/status",
+          "focus": [
+            {
+              "x": 123,
+              "y": 323,
+              "w": 1034,
+              "h": 40
+            }
+          ],
+          "cursors": [
+            {
+              "kind": "click",
+              "x": 266,
+              "y": 343
+            }
+          ],
+          "image": "open-all-1.webp"
+        },
+        {
+          "who": "Owner of the list",
+          "role": "owner",
+          "phase": "After",
+          "say": "It asks first, since people get emails.",
+          "url": "http://localhost:3900/studio/campaigns/0e70a912-014b-4f24-a96b-2fec4314a75c/status",
+          "focus": [
+            {
+              "x": 397,
+              "y": 330,
+              "w": 486,
+              "h": 56
+            }
+          ],
+          "cursors": [
+            {
+              "kind": "click",
+              "x": 800,
+              "y": 427
+            }
+          ],
+          "image": "open-all-2.webp"
+        },
+        {
+          "who": "Owner of the list",
+          "role": "owner",
+          "phase": "After",
+          "say": "The button of each item turned into “Stop pickup scheduling”.",
+          "url": "http://localhost:3900/studio/campaigns/0e70a912-014b-4f24-a96b-2fec4314a75c/status",
+          "focus": [
+            {
+              "x": 836,
+              "y": 198,
+              "w": 226,
+              "h": 40
+            },
+            {
+              "x": 843,
+              "y": 442,
+              "w": 226,
+              "h": 40
+            },
+            {
+              "x": 838,
+              "y": 541,
+              "w": 226,
+              "h": 40
+            }
+          ],
+          "cursors": [],
+          "image": "open-all-3.webp"
+        },
+        {
+          "who": "Test email outbox",
+          "role": "mail",
+          "phase": "After",
+          "say": "Dana got one email with both her items, not two.",
+          "url": "http://localhost:8982/",
+          "focus": [
+            {
+              "x": 268,
+              "y": 86,
+              "w": 744,
+              "h": 634
+            }
+          ],
+          "cursors": [],
+          "image": "open-all-4.webp"
+        },
+        {
+          "who": "Owner of the list",
+          "role": "owner",
+          "phase": "After",
+          "say": "The owner presses “Stop for all items”, and confirms.",
+          "url": "http://localhost:3900/studio/campaigns/0e70a912-014b-4f24-a96b-2fec4314a75c/status",
+          "focus": [
+            {
+              "x": 397,
+              "y": 342,
+              "w": 486,
+              "h": 32
+            }
+          ],
+          "cursors": [
+            {
+              "kind": "click",
+              "x": 801,
+              "y": 415
+            }
+          ],
+          "image": "open-all-5.webp"
+        },
+        {
+          "who": "Guest: Dana",
+          "role": "guest",
+          "phase": "Result",
+          "say": "Dana can’t suggest times anymore: the pickup part is gone from the page.",
+          "url": "http://localhost:3900/i/a945ea6d-048d-4347-859e-34b954104248",
+          "focus": [
+            {
+              "x": 102,
+              "y": 122,
+              "w": 534,
+              "h": 536
+            }
+          ],
+          "cursors": [],
+          "image": "open-all-6.webp"
+        }
+      ],
+      "changes": "The “Scheduling pickups” tag is gone. The buttons have a green play or a red stop icon.",
+      "was": {
+        "version": 1,
+        "number": 13
+      }
+    },
+    {
+      "id": "suggest-pickup",
+      "section": "pickup",
+      "title": "Suggest a pickup time",
+      "checks": "A guest suggests when, where and how to reach them, in a dialog. Each time is a button on the item’s page, and the owner sees it with everything needed.",
+      "setup": [
+        "Dana is first in line for the oven, with 45."
+      ],
+      "steps": [
+        {
+          "who": "Guest: Dana",
+          "role": "guest",
+          "phase": "Before",
+          "say": "Dana presses “Suggest a pickup time”.",
+          "url": "http://localhost:3900/i/4f73f78b-2e40-406c-b096-7efe1b9a00be",
+          "focus": [
+            {
+              "x": 123,
+              "y": 292,
+              "w": 492,
+              "h": 196
+            }
+          ],
+          "cursors": [
+            {
+              "kind": "click",
+              "x": 250,
+              "y": 450
+            }
+          ],
+          "image": "suggest-pickup-1.webp"
+        },
+        {
+          "who": "Guest: Dana",
+          "role": "guest",
+          "phase": "After",
+          "say": "The dialog opens. She picks a time and types where.",
+          "url": "http://localhost:3900/i/4f73f78b-2e40-406c-b096-7efe1b9a00be",
+          "focus": [
+            {
+              "x": 397,
+              "y": 114,
+              "w": 486,
+              "h": 104
+            },
+            {
+              "x": 397,
+              "y": 222,
+              "w": 486,
+              "h": 78
+            }
+          ],
+          "cursors": [
+            {
+              "kind": "type",
+              "x": 640,
+              "y": 168
+            },
+            {
+              "kind": "type",
+              "x": 640,
+              "y": 275
+            }
+          ],
+          "image": "suggest-pickup-2.webp"
+        },
+        {
+          "who": "Guest: Dana",
+          "role": "guest",
+          "phase": "After",
+          "say": "Under the map she types how to reach her, and presses “Suggest time”.",
+          "url": "http://localhost:3900/i/4f73f78b-2e40-406c-b096-7efe1b9a00be",
+          "focus": [
+            {
+              "x": 397,
+              "y": 511,
+              "w": 486,
+              "h": 102
+            }
+          ],
+          "cursors": [
+            {
+              "kind": "type",
+              "x": 640,
+              "y": 564
+            },
+            {
+              "kind": "click",
+              "x": 802,
+              "y": 642
+            }
+          ],
+          "image": "suggest-pickup-3.webp"
+        },
+        {
+          "who": "Guest: Dana",
+          "role": "guest",
+          "phase": "After",
+          "say": "The time is a button on the page: a clock for “waiting”, the date, and the place under it.",
+          "url": "http://localhost:3900/i/4f73f78b-2e40-406c-b096-7efe1b9a00be",
+          "focus": [
+            {
+              "x": 136,
+              "y": 335,
+              "w": 228,
+              "h": 71
+            }
+          ],
+          "cursors": [],
+          "image": "suggest-pickup-4.webp"
+        },
+        {
+          "who": "Owner of the list",
+          "role": "owner",
+          "phase": "Result",
+          "say": "The owner sees the time, the place, how to reach her, and buttons to agree or decline.",
+          "url": "http://localhost:3900/studio/campaigns/0e70a912-014b-4f24-a96b-2fec4314a75c/status",
+          "focus": [
+            {
+              "x": 159,
+              "y": 188,
+              "w": 998,
+              "h": 114
+            }
+          ],
+          "cursors": [],
+          "image": "suggest-pickup-5.webp"
+        }
+      ],
+      "changes": "The button says “Suggest time” instead of “Send to the owner”.",
+      "was": {
+        "version": 1,
+        "number": 14
+      }
+    },
+    {
+      "id": "agree-pickup",
+      "section": "pickup",
+      "title": "The owner agrees to a pickup",
+      "checks": "Agreeing tells the guest on the page and by email, and keeps the item for them.",
+      "setup": [
+        "Dana is first in line for the oven and suggested two times, tomorrow and in two days."
+      ],
+      "steps": [
+        {
+          "who": "Owner of the list",
+          "role": "owner",
+          "phase": "Before",
+          "say": "The owner presses “Agree” on the second time.",
+          "url": "http://localhost:3900/studio/campaigns/0e70a912-014b-4f24-a96b-2fec4314a75c/status",
+          "focus": [
+            {
+              "x": 159,
+              "y": 213,
+              "w": 998,
+              "h": 89
+            }
+          ],
+          "cursors": [
+            {
+              "kind": "click",
+              "x": 735,
+              "y": 245
+            }
+          ],
+          "image": "agree-pickup-1.webp"
+        },
+        {
+          "who": "Owner of the list",
+          "role": "owner",
+          "phase": "After",
+          "say": "It is agreed.",
+          "url": "http://localhost:3900/studio/campaigns/0e70a912-014b-4f24-a96b-2fec4314a75c/status",
+          "focus": [
+            {
+              "x": 530,
+              "y": 345,
+              "w": 88,
+              "h": 30
+            }
+          ],
+          "cursors": [],
+          "image": "agree-pickup-2.webp"
+        },
+        {
+          "who": "Guest: Dana",
+          "role": "guest",
+          "phase": "After",
+          "say": "Dana’s page says the pickup is agreed, with a check mark on that time.",
+          "url": "http://localhost:3900/i/4f73f78b-2e40-406c-b096-7efe1b9a00be",
+          "focus": [
+            {
+              "x": 136,
+              "y": 331,
+              "w": 466,
+              "h": 32
+            },
+            {
+              "x": 366,
+              "y": 379,
+              "w": 228,
+              "h": 71
+            }
+          ],
+          "cursors": [],
+          "image": "agree-pickup-3.webp"
+        },
+        {
+          "who": "Test email outbox",
+          "role": "mail",
+          "phase": "Result",
+          "say": "The email says when, where, and how the owner can reach her.",
+          "url": "http://localhost:8982/",
+          "focus": [
+            {
+              "x": 268,
+              "y": 86,
+              "w": 744,
+              "h": 610
+            }
+          ],
+          "cursors": [],
+          "image": "agree-pickup-4.webp"
+        }
+      ],
+      "changes": "The email says when, where, and how to reach the guest.",
+      "was": {
+        "version": 1,
+        "number": 15
+      }
+    },
+    {
+      "id": "decline-pickup",
+      "section": "pickup",
+      "title": "The owner declines pickup times",
+      "checks": "The guest keeps their place and sees which time was declined. The first in line gets an email only once every time was declined, so they know to suggest more.",
+      "setup": [
+        "Dana is first in line for the oven and suggested two times."
+      ],
+      "steps": [
+        {
+          "who": "Owner of the list",
+          "role": "owner",
+          "phase": "Before",
+          "say": "The owner declines the first time.",
+          "url": "http://localhost:3900/studio/campaigns/0e70a912-014b-4f24-a96b-2fec4314a75c/status",
+          "focus": [
+            {
+              "x": 159,
+              "y": 220,
+              "w": 998,
+              "h": 340
+            }
+          ],
+          "cursors": [
+            {
+              "kind": "click",
+              "x": 832,
+              "y": 374
+            }
+          ],
+          "image": "decline-pickup-1.webp"
+        },
+        {
+          "who": "Test email outbox",
+          "role": "mail",
+          "phase": "After",
+          "say": "No email: another time is still waiting for an answer.",
+          "url": "http://localhost:8982/",
+          "focus": [
+            {
+              "x": 268,
+              "y": 185,
+              "w": 744,
+              "h": 31
+            }
+          ],
+          "cursors": [],
+          "image": "decline-pickup-2.webp"
+        },
+        {
+          "who": "Owner of the list",
+          "role": "owner",
+          "phase": "After",
+          "say": "The owner declines the second one too.",
+          "url": "http://localhost:3900/studio/campaigns/0e70a912-014b-4f24-a96b-2fec4314a75c/status",
+          "focus": [
+            {
+              "x": 159,
+              "y": 410,
+              "w": 998,
+              "h": 89
+            }
+          ],
+          "cursors": [
+            {
+              "kind": "click",
+              "x": 832,
+              "y": 442
+            }
+          ],
+          "image": "decline-pickup-3.webp"
+        },
+        {
+          "who": "Guest: Dana",
+          "role": "guest",
+          "phase": "After",
+          "say": "Dana is still first. She sees an X on both, and can suggest another one.",
+          "url": "http://localhost:3900/i/4f73f78b-2e40-406c-b096-7efe1b9a00be",
+          "focus": [
+            {
+              "x": 136,
+              "y": 328,
+              "w": 230,
+              "h": 71
+            },
+            {
+              "x": 136,
+              "y": 403,
+              "w": 228,
+              "h": 50
+            }
+          ],
+          "cursors": [],
+          "image": "decline-pickup-4.webp"
+        },
+        {
+          "who": "Test email outbox",
+          "role": "mail",
+          "phase": "Result",
+          "say": "Now she got an email, to suggest more times.",
+          "url": "http://localhost:8982/",
+          "focus": [
+            {
+              "x": 268,
+              "y": 145,
+              "w": 744,
+              "h": 547
+            }
+          ],
+          "cursors": [],
+          "image": "decline-pickup-5.webp"
+        }
+      ],
+      "changes": "One declined time sends no email anymore. The first in line gets one only when every time was declined.",
+      "was": {
+        "version": 1,
+        "number": 16
+      }
+    },
+    {
+      "id": "change-answer",
+      "section": "pickup",
+      "title": "The owner changes their mind",
+      "checks": "Any answer can be changed until the time passes: a declined time can be agreed, and an agreed one cancelled. Both are emailed.",
+      "setup": [
+        "Dana is first in line for the oven. The owner declined her time tomorrow."
+      ],
+      "steps": [
+        {
+          "who": "Owner of the list",
+          "role": "owner",
+          "phase": "Before",
+          "say": "The declined time still has “Agree”. The owner presses it.",
+          "url": "http://localhost:3900/studio/campaigns/0e70a912-014b-4f24-a96b-2fec4314a75c/status",
+          "focus": [
+            {
+              "x": 159,
+              "y": 213,
+              "w": 998,
+              "h": 89
+            }
+          ],
+          "cursors": [
+            {
+              "kind": "click",
+              "x": 660,
+              "y": 245
+            }
+          ],
+          "image": "change-answer-1.webp"
+        },
+        {
+          "who": "Owner of the list",
+          "role": "owner",
+          "phase": "After",
+          "say": "It is agreed, and the shield next to Dana says her spot is saved.",
+          "url": "http://localhost:3900/studio/campaigns/0e70a912-014b-4f24-a96b-2fec4314a75c/status",
+          "focus": [
+            {
+              "x": 159,
+              "y": 206,
+              "w": 998,
+              "h": 257
+            }
+          ],
+          "cursors": [],
+          "image": "change-answer-2.webp"
+        },
+        {
+          "who": "Test email outbox",
+          "role": "mail",
+          "phase": "After",
+          "say": "Dana got an email with when and where.",
+          "url": "http://localhost:8982/",
+          "focus": [
+            {
+              "x": 268,
+              "y": 86,
+              "w": 744,
+              "h": 610
+            }
+          ],
+          "cursors": [],
+          "image": "change-answer-3.webp"
+        },
+        {
+          "who": "Owner of the list",
+          "role": "owner",
+          "phase": "After",
+          "say": "Then the owner presses “Cancel this pickup”.",
+          "url": "http://localhost:3900/studio/campaigns/0e70a912-014b-4f24-a96b-2fec4314a75c/status",
+          "focus": [
+            {
+              "x": 159,
+              "y": 328,
+              "w": 998,
+              "h": 89
+            }
+          ],
+          "cursors": [
+            {
+              "kind": "click",
+              "x": 702,
+              "y": 360
+            }
+          ],
+          "image": "change-answer-4.webp"
+        },
+        {
+          "who": "Test email outbox",
+          "role": "mail",
+          "phase": "Result",
+          "say": "Dana got an email that the agreed pickup was cancelled.",
+          "url": "http://localhost:8982/",
+          "focus": [
+            {
+              "x": 268,
+              "y": 117,
+              "w": 744,
+              "h": 547
+            }
+          ],
+          "cursors": [],
+          "image": "change-answer-5.webp"
+        }
+      ]
+    },
+    {
+      "id": "only-first",
+      "section": "pickup",
+      "title": "Agree only with the first in line, or move someone to first",
+      "checks": "The owner can’t agree to a time of someone further down. Moving them to first makes it possible, whatever the prices.",
+      "setup": [
+        "Noam is second for the oven, with 30, and suggested a time."
+      ],
+      "steps": [
+        {
+          "who": "Owner of the list",
+          "role": "owner",
+          "phase": "Before",
+          "say": "Noam’s time has no “Agree”, and it says why. The owner presses “Move to first”.",
+          "url": "http://localhost:3900/studio/campaigns/0e70a912-014b-4f24-a96b-2fec4314a75c/status",
+          "focus": [
+            {
+              "x": 159,
+              "y": 341,
+              "w": 998,
+              "h": 293
+            }
+          ],
+          "cursors": [
+            {
+              "kind": "click",
+              "x": 226,
+              "y": 601
+            }
+          ],
+          "image": "only-first-1.webp"
+        },
+        {
+          "who": "Owner of the list",
+          "role": "owner",
+          "phase": "After",
+          "say": "Noam is first now, with 30, before the 40. “Agree” is there, and the owner presses it.",
+          "url": "http://localhost:3900/studio/campaigns/0e70a912-014b-4f24-a96b-2fec4314a75c/status",
+          "focus": [
+            {
+              "x": 159,
+              "y": 405,
+              "w": 998,
+              "h": 257
+            }
+          ],
+          "cursors": [
+            {
+              "kind": "click",
+              "x": 735,
+              "y": 559
+            }
+          ],
+          "image": "only-first-2.webp"
+        },
+        {
+          "who": "Owner of the list",
+          "role": "owner",
+          "phase": "After",
+          "say": "The pickup is agreed.",
+          "url": "http://localhost:3900/studio/campaigns/0e70a912-014b-4f24-a96b-2fec4314a75c/status",
+          "focus": [
+            {
+              "x": 159,
+              "y": 328,
+              "w": 998,
+              "h": 89
+            }
+          ],
+          "cursors": [],
+          "image": "only-first-3.webp"
+        },
+        {
+          "who": "Guest: Noam",
+          "role": "guest",
+          "phase": "After",
+          "say": "Noam sees that he is #1 and that the pickup is agreed.",
+          "url": "http://localhost:3900/i/4f73f78b-2e40-406c-b096-7efe1b9a00be",
+          "focus": [
+            {
+              "x": 123,
+              "y": 212,
+              "w": 200,
+              "h": 40
+            },
+            {
+              "x": 123,
+              "y": 375,
+              "w": 492,
+              "h": 193
+            }
+          ],
+          "cursors": [],
+          "image": "only-first-4.webp"
+        },
+        {
+          "who": "Test email outbox",
+          "role": "mail",
+          "phase": "Result",
+          "say": "He got two emails: that it is his turn, and that the pickup is agreed.",
+          "url": "http://localhost:8982/",
+          "focus": [
+            {
+              "x": 285,
+              "y": 86,
+              "w": 710,
+              "h": 146
+            },
+            {
+              "x": 285,
+              "y": 704,
+              "w": 710,
+              "h": 16
+            }
+          ],
+          "cursors": [],
+          "image": "only-first-5.webp"
+        }
+      ],
+      "changes": "Next to the agreed guest there is a shield, and the agreed email says when and where.",
+      "was": {
+        "version": 1,
+        "number": 19
+      }
+    },
+    {
+      "id": "agreed-keeps-place",
+      "section": "pickup",
+      "title": "An agreed pickup keeps the first place",
+      "checks": "While a pickup is agreed, nobody passes that guest, even with a much higher offer. A shield next to their avatar tells everyone.",
+      "setup": [
+        "Dana is first with 45, and the owner agreed to her pickup tomorrow."
+      ],
+      "steps": [
+        {
+          "who": "Guest: Noam",
+          "role": "guest",
+          "phase": "Before",
+          "say": "Noam offers 100, more than twice the price to beat.",
+          "url": "http://localhost:3900/i/4f73f78b-2e40-406c-b096-7efe1b9a00be",
+          "focus": [
+            {
+              "x": 397,
+              "y": 234,
+              "w": 486,
+              "h": 314
+            }
+          ],
+          "cursors": [
+            {
+              "kind": "type",
+              "x": 640,
+              "y": 358
+            },
+            {
+              "kind": "click",
+              "x": 823,
+              "y": 522
+            }
+          ],
+          "image": "agreed-keeps-place-1.webp"
+        },
+        {
+          "who": "Guest: Noam",
+          "role": "guest",
+          "phase": "After",
+          "say": "He is still #2. The shield next to #1 says “Saved spot until the pickup time is over”, and it is explained under the line.",
+          "url": "http://localhost:3900/i/4f73f78b-2e40-406c-b096-7efe1b9a00be",
+          "focus": [
+            {
+              "x": 123,
+              "y": 230,
+              "w": 492,
+              "h": 81
+            },
+            {
+              "x": 123,
+              "y": 314,
+              "w": 492,
+              "h": 58
+            },
+            {
+              "x": 136,
+              "y": 494,
+              "w": 466,
+              "h": 56
+            }
+          ],
+          "cursors": [],
+          "image": "agreed-keeps-place-2.webp"
+        },
+        {
+          "who": "Owner of the list",
+          "role": "owner",
+          "phase": "After",
+          "say": "The owner sees 45 before 100, and tries “Move to first” on Noam.",
+          "url": "http://localhost:3900/studio/campaigns/0e70a912-014b-4f24-a96b-2fec4314a75c/status",
+          "focus": [
+            {
+              "x": 159,
+              "y": 91,
+              "w": 998,
+              "h": 258
+            },
+            {
+              "x": 159,
+              "y": 341,
+              "w": 998,
+              "h": 176
+            }
+          ],
+          "cursors": [
+            {
+              "kind": "click",
+              "x": 226,
+              "y": 483
+            }
+          ],
+          "image": "agreed-keeps-place-3.webp"
+        },
+        {
+          "who": "Owner of the list",
+          "role": "owner",
+          "phase": "Result",
+          "say": "Refused: the agreed pickup has to be cancelled first.",
+          "url": "http://localhost:3900/studio/campaigns/0e70a912-014b-4f24-a96b-2fec4314a75c/status",
+          "focus": [
+            {
+              "x": 420,
+              "y": 576,
+              "w": 440,
+              "h": 60
+            }
+          ],
+          "cursors": [],
+          "image": "agreed-keeps-place-4.webp"
+        }
+      ],
+      "changes": "A shield next to the avatar: “Saved spot until the pickup time is over”.",
+      "was": {
+        "version": 1,
+        "number": 20
+      }
+    },
+    {
+      "id": "put-aside",
+      "section": "pickup",
+      "title": "Put someone aside, and bring them back",
+      "checks": "The owner can move someone to the end of the line for a while. Their pickup times are declined, and the next one is told.",
+      "setup": [
+        "Dana is first with 45 and her pickup is agreed. Noam is second with 42."
+      ],
+      "steps": [
+        {
+          "who": "Owner of the list",
+          "role": "owner",
+          "phase": "Before",
+          "say": "Dana doesn’t answer. The owner presses “Put aside” on her.",
+          "url": "http://localhost:3900/studio/campaigns/0e70a912-014b-4f24-a96b-2fec4314a75c/status",
+          "focus": [
+            {
+              "x": 159,
+              "y": 91,
+              "w": 998,
+              "h": 258
+            }
+          ],
+          "cursors": [
+            {
+              "kind": "click",
+              "x": 215,
+              "y": 316
+            }
+          ],
+          "image": "put-aside-1.webp"
+        },
+        {
+          "who": "Owner of the list",
+          "role": "owner",
+          "phase": "After",
+          "say": "It says what happens. The owner picks a week.",
+          "url": "http://localhost:3900/studio/campaigns/0e70a912-014b-4f24-a96b-2fec4314a75c/status",
+          "focus": [
+            {
+              "x": 397,
+              "y": 289,
+              "w": 486,
+              "h": 203
+            }
+          ],
+          "cursors": [
+            {
+              "kind": "type",
+              "x": 640,
+              "y": 413
+            },
+            {
+              "kind": "click",
+              "x": 830,
+              "y": 467
+            }
+          ],
+          "image": "put-aside-2.webp"
+        },
+        {
+          "who": "Owner of the list",
+          "role": "owner",
+          "phase": "After",
+          "say": "Dana is last, with the date until when, and her pickup is declined.",
+          "url": "http://localhost:3900/studio/campaigns/0e70a912-014b-4f24-a96b-2fec4314a75c/status",
+          "focus": [
+            {
+              "x": 159,
+              "y": 265,
+              "w": 998,
+              "h": 249
+            }
+          ],
+          "cursors": [],
+          "image": "put-aside-3.webp"
+        },
+        {
+          "who": "Test email outbox",
+          "role": "mail",
+          "phase": "After",
+          "say": "Dana got an email that the agreed pickup was cancelled. Noam, now first, got one that it is his turn.",
+          "url": "http://localhost:8982/",
+          "focus": [
+            {
+              "x": 285,
+              "y": 86,
+              "w": 710,
+              "h": 146
+            },
+            {
+              "x": 285,
+              "y": 681,
+              "w": 710,
+              "h": 39
+            }
+          ],
+          "cursors": [],
+          "image": "put-aside-4.webp"
+        },
+        {
+          "who": "Guest: Dana",
+          "role": "guest",
+          "phase": "After",
+          "say": "Dana sees her new place and the declined time.",
+          "url": "http://localhost:3900/i/4f73f78b-2e40-406c-b096-7efe1b9a00be",
+          "focus": [
+            {
+              "x": 123,
+              "y": 187,
+              "w": 179,
+              "h": 40
+            },
+            {
+              "x": 123,
+              "y": 321,
+              "w": 492,
+              "h": 271
+            }
+          ],
+          "cursors": [],
+          "image": "put-aside-5.webp"
+        },
+        {
+          "who": "Owner of the list",
+          "role": "owner",
+          "phase": "After",
+          "say": "The owner presses “Bring back”.",
+          "url": "http://localhost:3900/studio/campaigns/0e70a912-014b-4f24-a96b-2fec4314a75c/status",
+          "focus": [
+            {
+              "x": 159,
+              "y": 265,
+              "w": 998,
+              "h": 249
+            }
+          ],
+          "cursors": [
+            {
+              "kind": "click",
+              "x": 354,
+              "y": 483
+            }
+          ],
+          "image": "put-aside-6.webp"
+        },
+        {
+          "who": "Owner of the list",
+          "role": "owner",
+          "phase": "Result",
+          "say": "Dana is first again with her 45. The pickup stays declined.",
+          "url": "http://localhost:3900/studio/campaigns/0e70a912-014b-4f24-a96b-2fec4314a75c/status",
+          "focus": [
+            {
+              "x": 159,
+              "y": 91,
+              "w": 998,
+              "h": 258
+            }
+          ],
+          "cursors": [],
+          "image": "put-aside-7.webp"
+        }
+      ],
+      "changes": "The person put aside gets an email that their agreed pickup was cancelled.",
+      "was": {
+        "version": 1,
+        "number": 22
+      }
+    },
+    {
+      "id": "daily-email",
+      "section": "emails",
+      "title": "The daily email",
+      "checks": "Once a day an owner gets what is new, with questions and pickup times waiting for an answer. Nothing new, no email.",
+      "setup": [
+        "Dana just got in line for the oven, and suggested a pickup time.",
+        "The Emails tab is only in the local test stacks. In production this runs by itself every day at 07:00 UTC."
+      ],
+      "steps": [
+        {
+          "who": "Admin",
+          "role": "admin",
+          "phase": "Before",
+          "say": "On the admin page, “Emails”, under “Daily”: the admin presses “Run the daily emails”, as if the last time was yesterday at this hour.",
+          "url": "http://localhost:3900/admin?tab=emails",
+          "focus": [
+            {
+              "x": 102,
+              "y": 209,
+              "w": 1076,
+              "h": 361
+            }
+          ],
+          "cursors": [
+            {
+              "kind": "click",
+              "x": 229,
+              "y": 512
+            }
+          ],
+          "image": "daily-email-1.webp"
+        },
+        {
+          "who": "Admin",
+          "role": "admin",
+          "phase": "After",
+          "say": "It says who got one.",
+          "url": "http://localhost:3900/admin?tab=emails",
+          "focus": [
+            {
+              "x": 123,
+              "y": 389,
+              "w": 1034,
+              "h": 88
+            }
+          ],
+          "cursors": [],
+          "image": "daily-email-2.webp"
+        },
+        {
+          "who": "Test email outbox",
+          "role": "mail",
+          "phase": "After",
+          "say": "The owner’s email: people in line, questions, pickup times waiting for an answer, and a link to the status page.",
+          "url": "http://localhost:8982/",
+          "focus": [
+            {
+              "x": 285,
+              "y": 212,
+              "w": 712,
+              "h": 437
+            }
+          ],
+          "cursors": [],
+          "image": "daily-email-3.webp"
+        },
+        {
+          "who": "Admin",
+          "role": "admin",
+          "phase": "After",
+          "say": "Now the admin empties the time, so it counts from the email just sent, and runs it again.",
+          "url": "http://localhost:3900/admin?tab=emails",
+          "focus": [
+            {
+              "x": 123,
+              "y": 192,
+              "w": 1034,
+              "h": 104
+            }
+          ],
+          "cursors": [
+            {
+              "kind": "type",
+              "x": 640,
+              "y": 245
+            },
+            {
+              "kind": "click",
+              "x": 229,
+              "y": 360
+            }
+          ],
+          "image": "daily-email-4.webp"
+        },
+        {
+          "who": "Admin",
+          "role": "admin",
+          "phase": "Result",
+          "say": "Nothing new since: nobody gets a second email.",
+          "url": "http://localhost:3900/admin?tab=emails",
+          "focus": [
+            {
+              "x": 123,
+              "y": 389,
+              "w": 1034,
+              "h": 32
+            }
+          ],
+          "cursors": [],
+          "image": "daily-email-5.webp"
+        }
+      ],
+      "changes": "The Emails tab has hourly, daily and weekly parts, each with a last date and time, “All users” and “Admin users”.",
+      "was": {
+        "version": 1,
+        "number": 24
+      }
+    },
+    {
+      "id": "email-periods",
+      "section": "emails",
+      "title": "Hourly, daily and weekly emails, for all users or admins",
+      "checks": "Each period has its own last time and groups. Only the emails with that period and group run.",
+      "setup": [],
+      "steps": [
+        {
+          "who": "Admin",
+          "role": "admin",
+          "phase": "Before",
+          "say": "Hourly is ready for emails we don’t have yet. The admin runs it.",
+          "url": "http://localhost:3900/admin?tab=emails",
+          "focus": [
+            {
+              "x": 102,
+              "y": 327,
+              "w": 1076,
+              "h": 340
+            }
+          ],
+          "cursors": [
+            {
+              "kind": "click",
+              "x": 235,
+              "y": 609
+            }
+          ],
+          "image": "email-periods-1.webp"
+        },
+        {
+          "who": "Admin",
+          "role": "admin",
+          "phase": "After",
+          "say": "It says there was nothing to run.",
+          "url": "http://localhost:3900/admin?tab=emails",
+          "focus": [
+            {
+              "x": 123,
+              "y": 389,
+              "w": 1034,
+              "h": 44
+            }
+          ],
+          "cursors": [],
+          "image": "email-periods-2.webp"
+        },
+        {
+          "who": "Admin",
+          "role": "admin",
+          "phase": "After",
+          "say": "Daily has an email for all users. With only “Admin users” on, the admin runs it.",
+          "url": "http://localhost:3900/admin?tab=emails",
+          "focus": [
+            {
+              "x": 123,
+              "y": 187,
+              "w": 1034,
+              "h": 30
+            },
+            {
+              "x": 216,
+              "y": 344,
+              "w": 118,
+              "h": 32
+            }
+          ],
+          "cursors": [
+            {
+              "kind": "click",
+              "x": 229,
+              "y": 405
+            }
+          ],
+          "image": "email-periods-3.webp"
+        },
+        {
+          "who": "Admin",
+          "role": "admin",
+          "phase": "Result",
+          "say": "Nothing ran: there is no daily email for admins.",
+          "url": "http://localhost:3900/admin?tab=emails",
+          "focus": [
+            {
+              "x": 123,
+              "y": 389,
+              "w": 1034,
+              "h": 44
+            }
+          ],
+          "cursors": [],
+          "image": "email-periods-4.webp"
+        }
+      ]
+    },
+    {
+      "id": "reports-email",
+      "section": "emails",
+      "title": "The admins’ email about reports",
+      "checks": "Admins get an email while a report from a guest is waiting. In production it goes out on Mondays.",
+      "setup": [],
+      "steps": [
+        {
+          "who": "Admin",
+          "role": "admin",
+          "phase": "Before",
+          "say": "Under “Weekly” the admin presses “Run the weekly emails”.",
+          "url": "http://localhost:3900/admin?tab=emails",
+          "focus": [
+            {
+              "x": 102,
+              "y": 241,
+              "w": 1076,
+              "h": 361
+            }
+          ],
+          "cursors": [
+            {
+              "kind": "click",
+              "x": 237,
+              "y": 544
+            }
+          ],
+          "image": "reports-email-1.webp"
+        },
+        {
+          "who": "Admin",
+          "role": "admin",
+          "phase": "After",
+          "say": "One was sent, about one report.",
+          "url": "http://localhost:3900/admin?tab=emails",
+          "focus": [
+            {
+              "x": 123,
+              "y": 573,
+              "w": 1034,
+              "h": 88
+            }
+          ],
+          "cursors": [],
+          "image": "reports-email-2.webp"
+        },
+        {
+          "who": "Test email outbox",
+          "role": "mail",
+          "phase": "Result",
+          "say": "The email says what was reported, with a link to the Reports tab.",
+          "url": "http://localhost:8982/",
+          "focus": [
+            {
+              "x": 268,
+              "y": 186,
+              "w": 744,
+              "h": 512
+            }
+          ],
+          "cursors": [],
+          "image": "reports-email-3.webp"
+        }
+      ],
+      "changes": "The reports email is now under “Weekly” on the Emails tab.",
+      "was": {
+        "version": 1,
+        "number": 25
+      }
+    },
+    {
+      "id": "weekly-package",
+      "section": "weekly",
+      "title": "Photos and people come from a weekly package",
+      "checks": "The owner sees what is left this week and when it fills up again. A photo uses one up, and lasts 21 days. The credit is of all packages together, and each package has a line at its side.",
+      "setup": [],
+      "steps": [
+        {
+          "who": "Owner of the list",
+          "role": "owner",
+          "phase": "Before",
+          "say": "Profile, Packages: what is left this week and when it fills up. Below: photos last 21 days.",
+          "url": "http://localhost:3900/settings",
+          "focus": [
+            {
+              "x": 256,
+              "y": 160,
+              "w": 768,
+              "h": 459
+            }
+          ],
+          "cursors": [],
+          "image": "weekly-package-1.webp"
+        },
+        {
+          "who": "Owner of the list",
+          "role": "owner",
+          "phase": "After",
+          "say": "On the edit page the owner opens the Oven photos and presses “Upload a file”.",
+          "url": "http://localhost:3900/studio/campaigns/0e70a912-014b-4f24-a96b-2fec4314a75c",
+          "focus": [
+            {
+              "x": 189,
+              "y": 217,
+              "w": 968,
+              "h": 347
+            }
+          ],
+          "cursors": [
+            {
+              "kind": "click",
+              "x": 273,
+              "y": 527
+            }
+          ],
+          "image": "weekly-package-2.webp"
+        },
+        {
+          "who": "Owner of the list",
+          "role": "owner",
+          "phase": "After",
+          "say": "The second photo is in. In a row of its own: until when guests see the item, by its oldest photo.",
+          "url": "http://localhost:3900/studio/campaigns/0e70a912-014b-4f24-a96b-2fec4314a75c",
+          "focus": [
+            {
+              "x": 206,
+              "y": 265,
+              "w": 934,
+              "h": 128
+            },
+            {
+              "x": 206,
+              "y": 396,
+              "w": 186,
+              "h": 30
+            }
+          ],
+          "cursors": [],
+          "image": "weekly-package-3.webp"
+        },
+        {
+          "who": "Owner of the list",
+          "role": "owner",
+          "phase": "Result",
+          "say": "One photo less for this week.",
+          "url": "http://localhost:3900/settings",
+          "focus": [
+            {
+              "x": 277,
+              "y": 416,
+              "w": 726,
+              "h": 30
+            }
+          ],
+          "cursors": [],
+          "image": "weekly-package-4.webp"
+        }
+      ],
+      "changes": "“Your credit across all packages”, a line at the side of each package, and the expiry in a row under the photos.",
+      "was": {
+        "version": 1,
+        "number": 27
+      }
+    },
+    {
+      "id": "package-kinds",
+      "section": "weekly",
+      "title": "Make a kind of package and give it",
+      "checks": "Admins define the kinds of packages, and give one to a person with one press.",
+      "setup": [],
+      "steps": [
+        {
+          "who": "Admin",
+          "role": "admin",
+          "phase": "Before",
+          "say": "On the admin page, “Packages”, the admin fills in a new kind, with every box in line: 60 photos and 40 people a week, and presses “Add”.",
+          "url": "http://localhost:3900/admin?tab=packages",
+          "focus": [
+            {
+              "x": 123,
+              "y": 148,
+              "w": 1034,
+              "h": 485
+            }
+          ],
+          "cursors": [
+            {
+              "kind": "type",
+              "x": 223,
+              "y": 200
+            },
+            {
+              "kind": "type",
+              "x": 223,
+              "y": 325
+            },
+            {
+              "kind": "type",
+              "x": 223,
+              "y": 529
+            },
+            {
+              "kind": "type",
+              "x": 432,
+              "y": 529
+            },
+            {
+              "kind": "type",
+              "x": 848,
+              "y": 529
+            },
+            {
+              "kind": "click",
+              "x": 171,
+              "y": 608
+            }
+          ],
+          "image": "package-kinds-1.webp"
+        },
+        {
+          "who": "Admin",
+          "role": "admin",
+          "phase": "After",
+          "say": "It is on the list of kinds.",
+          "url": "http://localhost:3900/admin?tab=packages",
+          "focus": [
+            {
+              "x": 123,
+              "y": 191,
+              "w": 1034,
+              "h": 400
+            }
+          ],
+          "cursors": [],
+          "image": "package-kinds-2.webp"
+        },
+        {
+          "who": "Admin",
+          "role": "admin",
+          "phase": "After",
+          "say": "On “Users” the admin opens Dana’s packages.",
+          "url": "http://localhost:3900/admin?tab=users&q=dana",
+          "focus": [
+            {
+              "x": 123,
+              "y": 329,
+              "w": 1042,
+              "h": 66
+            }
+          ],
+          "cursors": [
+            {
+              "kind": "click",
+              "x": 665,
+              "y": 362
+            }
+          ],
+          "image": "package-kinds-3.webp"
+        },
+        {
+          "who": "Admin",
+          "role": "admin",
+          "phase": "After",
+          "say": "One press gives the new kind.",
+          "url": "http://localhost:3900/admin?tab=users&q=dana",
+          "focus": [
+            {
+              "x": 207,
+              "y": 311,
+              "w": 866,
+              "h": 120
+            }
+          ],
+          "cursors": [
+            {
+              "kind": "click",
+              "x": 489,
+              "y": 331
+            }
+          ],
+          "image": "package-kinds-4.webp"
+        },
+        {
+          "who": "Admin",
+          "role": "admin",
+          "phase": "After",
+          "say": "Dana has it.",
+          "url": "http://localhost:3900/admin?tab=users&q=dana",
+          "focus": [
+            {
+              "x": 207,
+              "y": 169,
+              "w": 866,
+              "h": 153
+            }
+          ],
+          "cursors": [],
+          "image": "package-kinds-5.webp"
+        },
+        {
+          "who": "Guest: Dana",
+          "role": "guest",
+          "phase": "Result",
+          "say": "Dana’s profile shows the package, and she can make lists: “My Lists” is in the menu.",
+          "url": "http://localhost:3900/settings",
+          "focus": [
+            {
+              "x": 256,
+              "y": 299,
+              "w": 768,
+              "h": 408
+            },
+            {
+              "x": 1063,
+              "y": 6,
+              "w": 109,
+              "h": 44
+            }
+          ],
+          "cursors": [],
+          "image": "package-kinds-6.webp"
+        }
+      ],
+      "changes": "The boxes of the form are aligned at the top.",
+      "was": {
+        "version": 1,
+        "number": 29
+      }
+    },
+    {
+      "id": "photos-end",
+      "section": "weekly",
+      "title": "An item leaves the list when one of its photos ends",
+      "checks": "An item is shown until its oldest photo ends. Taking that photo out brings it back. Postponing does too (see the next test).",
+      "setup": [
+        "After the second picture, the bookshelf photo’s end date is moved to yesterday, instead of waiting three weeks.",
+        "A guest’s browser may keep its copy of a list for up to an hour, so in real use the bookshelf can stay on the page that long after its date. The test skips this hour."
+      ],
+      "steps": [
+        {
+          "who": "Guest: Dana",
+          "role": "guest",
+          "phase": "Before",
+          "say": "Dana sees the bookshelf in the list.",
+          "url": "http://localhost:3900/c/0e70a912-014b-4f24-a96b-2fec4314a75c",
+          "focus": [
+            {
+              "x": 102,
+              "y": 96,
+              "w": 1076,
+              "h": 589
+            }
+          ],
+          "cursors": [],
+          "image": "photos-end-1.webp"
+        },
+        {
+          "who": "Owner of the list",
+          "role": "owner",
+          "phase": "Before",
+          "say": "The owner sees “Shown until” on each of its items.",
+          "url": "http://localhost:3900/studio/campaigns/0e70a912-014b-4f24-a96b-2fec4314a75c/status",
+          "focus": [
+            {
+              "x": 348,
+              "y": 375,
+              "w": 186,
+              "h": 30
+            }
+          ],
+          "cursors": [],
+          "image": "photos-end-2.webp"
+        },
+        {
+          "who": "Guest: Dana",
+          "role": "guest",
+          "phase": "After",
+          "say": "Once the photo ended, the bookshelf is gone from Dana’s list: the oven is followed by the chairs.",
+          "url": "http://localhost:3900/c/0e70a912-014b-4f24-a96b-2fec4314a75c",
+          "focus": [
+            {
+              "x": 102,
+              "y": 86,
+              "w": 1076,
+              "h": 634
+            }
+          ],
+          "cursors": [],
+          "image": "photos-end-3.webp"
+        },
+        {
+          "who": "Guest: Dana",
+          "role": "guest",
+          "phase": "After",
+          "say": "The book’s own link still opens, so people in line keep their chat. There is no photo.",
+          "url": "http://localhost:3900/i/065f5989-946b-43c8-97b2-f8abe0fff774",
+          "focus": [
+            {
+              "x": 102,
+              "y": 143,
+              "w": 534,
+              "h": 495
+            }
+          ],
+          "cursors": [],
+          "image": "photos-end-4.webp"
+        },
+        {
+          "who": "Owner of the list",
+          "role": "owner",
+          "phase": "After",
+          "say": "The owner sees that guests stopped seeing it, why, and how to fix that. First, a new photo: the owner presses “Upload a file”.",
+          "url": "http://localhost:3900/studio/campaigns/0e70a912-014b-4f24-a96b-2fec4314a75c",
+          "focus": [
+            {
+              "x": 206,
+              "y": 353,
+              "w": 749,
+              "h": 30
+            }
+          ],
+          "cursors": [
+            {
+              "kind": "click",
+              "x": 273,
+              "y": 406
+            }
+          ],
+          "image": "photos-end-5.webp"
+        },
+        {
+          "who": "Owner of the list",
+          "role": "owner",
+          "phase": "After",
+          "say": "Still hidden: one ended photo is enough. The owner takes the old one out.",
+          "url": "http://localhost:3900/studio/campaigns/0e70a912-014b-4f24-a96b-2fec4314a75c",
+          "focus": [
+            {
+              "x": 206,
+              "y": 176,
+              "w": 934,
+              "h": 128
+            },
+            {
+              "x": 206,
+              "y": 307,
+              "w": 749,
+              "h": 30
+            }
+          ],
+          "cursors": [
+            {
+              "kind": "click",
+              "x": 260,
+              "y": 283
+            }
+          ],
+          "image": "photos-end-6.webp"
+        },
+        {
+          "who": "Owner of the list",
+          "role": "owner",
+          "phase": "After",
+          "say": "It is shown again, until the new photo ends.",
+          "url": "http://localhost:3900/studio/campaigns/0e70a912-014b-4f24-a96b-2fec4314a75c",
+          "focus": [
+            {
+              "x": 206,
+              "y": 253,
+              "w": 934,
+              "h": 128
+            },
+            {
+              "x": 206,
+              "y": 384,
+              "w": 186,
+              "h": 30
+            }
+          ],
+          "cursors": [],
+          "image": "photos-end-7.webp"
+        },
+        {
+          "who": "Guest: Dana",
+          "role": "guest",
+          "phase": "Result",
+          "say": "And Dana sees the bookshelf again.",
+          "url": "http://localhost:3900/c/0e70a912-014b-4f24-a96b-2fec4314a75c",
+          "focus": [
+            {
+              "x": 102,
+              "y": 96,
+              "w": 1076,
+              "h": 589
+            }
+          ],
+          "cursors": [],
+          "image": "photos-end-8.webp"
+        }
+      ],
+      "changes": "One ended photo now hides the item. Adding a new photo isn’t enough: the ended one has to be taken out, or postponed.",
+      "was": {
+        "version": 1,
+        "number": 30
+      }
+    },
+    {
+      "id": "postpone-expiry",
+      "section": "weekly",
+      "title": "Postpone an item’s expiry",
+      "checks": "It costs one image credit for every photo of the item, and every photo’s time starts over.",
+      "setup": [
+        "The bookshelf photo ended yesterday, so guests don’t see the bookshelf."
+      ],
+      "steps": [
+        {
+          "who": "Owner of the list",
+          "role": "owner",
+          "phase": "Before",
+          "say": "The owner presses “Postpone expiry”, under the photos.",
+          "url": "http://localhost:3900/studio/campaigns/0e70a912-014b-4f24-a96b-2fec4314a75c",
+          "focus": [
+            {
+              "x": 206,
+              "y": 375,
+              "w": 749,
+              "h": 30
+            }
+          ],
+          "cursors": [
+            {
+              "kind": "click",
+              "x": 1033,
+              "y": 390
+            }
+          ],
+          "image": "postpone-expiry-1.webp"
+        },
+        {
+          "who": "Owner of the list",
+          "role": "owner",
+          "phase": "After",
+          "say": "It says the new date, what it costs and what is left. The owner confirms.",
+          "url": "http://localhost:3900/studio/campaigns/0e70a912-014b-4f24-a96b-2fec4314a75c",
+          "focus": [
+            {
+              "x": 397,
+              "y": 330,
+              "w": 486,
+              "h": 56
+            }
+          ],
+          "cursors": [
+            {
+              "kind": "click",
+              "x": 804,
+              "y": 427
+            }
+          ],
+          "image": "postpone-expiry-2.webp"
+        },
+        {
+          "who": "Owner of the list",
+          "role": "owner",
+          "phase": "After",
+          "say": "Shown again, for three weeks from now.",
+          "url": "http://localhost:3900/studio/campaigns/0e70a912-014b-4f24-a96b-2fec4314a75c",
+          "focus": [
+            {
+              "x": 206,
+              "y": 345,
+              "w": 186,
+              "h": 30
+            }
+          ],
+          "cursors": [],
+          "image": "postpone-expiry-3.webp"
+        },
+        {
+          "who": "Guest: Dana",
+          "role": "guest",
+          "phase": "After",
+          "say": "Dana sees the bookshelf.",
+          "url": "http://localhost:3900/c/0e70a912-014b-4f24-a96b-2fec4314a75c",
+          "focus": [
+            {
+              "x": 102,
+              "y": 96,
+              "w": 1076,
+              "h": 589
+            }
+          ],
+          "cursors": [],
+          "image": "postpone-expiry-4.webp"
+        },
+        {
+          "who": "Owner of the list",
+          "role": "owner",
+          "phase": "Result",
+          "say": "One photo less for this week.",
+          "url": "http://localhost:3900/settings",
+          "focus": [
+            {
+              "x": 277,
+              "y": 416,
+              "w": 726,
+              "h": 30
+            }
+          ],
+          "cursors": [],
+          "image": "postpone-expiry-5.webp"
+        }
+      ]
+    },
+    {
+      "id": "postpone-no-credit",
+      "section": "weekly",
+      "title": "Postpone without enough credit",
+      "checks": "When there isn’t a credit for every photo, it says how many are needed, and nothing changes.",
+      "setup": [
+        "The owner’s package is changed so that no photo is left for this week."
+      ],
+      "steps": [
+        {
+          "who": "Owner of the list",
+          "role": "owner",
+          "phase": "Before",
+          "say": "The owner presses “Postpone expiry”.",
+          "url": "http://localhost:3900/studio/campaigns/0e70a912-014b-4f24-a96b-2fec4314a75c",
+          "focus": [
+            {
+              "x": 206,
+              "y": 375,
+              "w": 186,
+              "h": 30
+            }
+          ],
+          "cursors": [
+            {
+              "kind": "click",
+              "x": 470,
+              "y": 390
+            }
+          ],
+          "image": "postpone-no-credit-1.webp"
+        },
+        {
+          "who": "Owner of the list",
+          "role": "owner",
+          "phase": "Result",
+          "say": "It says how many credits are needed and how many there are.",
+          "url": "http://localhost:3900/studio/campaigns/0e70a912-014b-4f24-a96b-2fec4314a75c",
+          "focus": [
+            {
+              "x": 397,
+              "y": 342,
+              "w": 486,
+              "h": 32
+            }
+          ],
+          "cursors": [],
+          "image": "postpone-no-credit-2.webp"
+        }
+      ]
+    },
+    {
+      "id": "invite-no-account",
+      "section": "invites",
+      "title": "Invite someone who has no account",
+      "checks": "The invite is used up, and waits 15 days for that email to sign up. Nobody gets two.",
+      "setup": [
+        "Nobody ever signed in with rona@example.com."
+      ],
+      "steps": [
+        {
+          "who": "Owner of the list",
+          "role": "owner",
+          "phase": "Before",
+          "say": "The owner types an email that has no account here.",
+          "url": "http://localhost:3900/settings",
+          "focus": [
+            {
+              "x": 277,
+              "y": 308,
+              "w": 726,
+              "h": 156
+            }
+          ],
+          "cursors": [
+            {
+              "kind": "type",
+              "x": 640,
+              "y": 360
+            },
+            {
+              "kind": "click",
+              "x": 360,
+              "y": 439
+            }
+          ],
+          "image": "invite-no-account-1.webp"
+        },
+        {
+          "who": "Owner of the list",
+          "role": "owner",
+          "phase": "After",
+          "say": "It works the same: 2 invites are left.",
+          "url": "http://localhost:3900/settings",
+          "focus": [
+            {
+              "x": 277,
+              "y": 181,
+              "w": 726,
+              "h": 32
+            }
+          ],
+          "cursors": [],
+          "image": "invite-no-account-2.webp"
+        },
+        {
+          "who": "Test email outbox",
+          "role": "mail",
+          "phase": "After",
+          "say": "Rona got an email that an invite is waiting, with a link to sign up.",
+          "url": "http://localhost:8982/",
+          "focus": [
+            {
+              "x": 268,
+              "y": 145,
+              "w": 744,
+              "h": 547
+            }
+          ],
+          "cursors": [],
+          "image": "invite-no-account-3.webp"
+        },
+        {
+          "who": "Owner of the list",
+          "role": "owner",
+          "phase": "After",
+          "say": "The owner tries the same email again.",
+          "url": "http://localhost:3900/settings",
+          "focus": [
+            {
+              "x": 277,
+              "y": 229,
+              "w": 726,
+              "h": 156
+            }
+          ],
+          "cursors": [
+            {
+              "kind": "type",
+              "x": 640,
+              "y": 281
+            },
+            {
+              "kind": "click",
+              "x": 360,
+              "y": 360
+            }
+          ],
+          "image": "invite-no-account-4.webp"
+        },
+        {
+          "who": "Owner of the list",
+          "role": "owner",
+          "phase": "After",
+          "say": "Refused, since an invite already waits for it. Nothing was used.",
+          "url": "http://localhost:3900/settings",
+          "focus": [
+            {
+              "x": 277,
+              "y": 328,
+              "w": 726,
+              "h": 29
+            },
+            {
+              "x": 277,
+              "y": 181,
+              "w": 726,
+              "h": 32
+            }
+          ],
+          "cursors": [],
+          "image": "invite-no-account-5.webp"
+        },
+        {
+          "who": "Guest: Rona",
+          "role": "guest",
+          "phase": "After",
+          "say": "Rona signed up with that email, and has the weekly package.",
+          "url": "http://localhost:3900/settings",
+          "focus": [
+            {
+              "x": 256,
+              "y": 160,
+              "w": 768,
+              "h": 459
+            }
+          ],
+          "cursors": [],
+          "image": "invite-no-account-6.webp"
+        },
+        {
+          "who": "Guest: Rona",
+          "role": "guest",
+          "phase": "Result",
+          "say": "And 3 invites to pass on.",
+          "url": "http://localhost:3900/settings",
+          "focus": [
+            {
+              "x": 256,
+              "y": 243,
+              "w": 768,
+              "h": 294
+            }
+          ],
+          "cursors": [],
+          "image": "invite-no-account-7.webp"
+        }
+      ]
+    },
+    {
+      "id": "invite-errors",
+      "section": "invites",
+      "title": "Invites that don’t work",
+      "checks": "Not to yourself, and not to someone who has a package. Too many of these in a day are stopped.",
+      "setup": [
+        "Before the last picture, the owner already had 10 emails that didn’t work today."
+      ],
+      "steps": [
+        {
+          "who": "Owner of the list",
+          "role": "owner",
+          "phase": "Before",
+          "say": "The owner’s own email.",
+          "url": "http://localhost:3900/settings",
+          "focus": [
+            {
+              "x": 277,
+              "y": 308,
+              "w": 726,
+              "h": 156
+            }
+          ],
+          "cursors": [
+            {
+              "kind": "type",
+              "x": 640,
+              "y": 360
+            },
+            {
+              "kind": "click",
+              "x": 360,
+              "y": 439
+            }
+          ],
+          "image": "invite-errors-1.webp"
+        },
+        {
+          "who": "Owner of the list",
+          "role": "owner",
+          "phase": "After",
+          "say": "Not your own. Now Noam, twice.",
+          "url": "http://localhost:3900/settings",
+          "focus": [
+            {
+              "x": 277,
+              "y": 328,
+              "w": 726,
+              "h": 29
+            }
+          ],
+          "cursors": [
+            {
+              "kind": "type",
+              "x": 640,
+              "y": 281
+            },
+            {
+              "kind": "click",
+              "x": 360,
+              "y": 386
+            }
+          ],
+          "image": "invite-errors-2.webp"
+        },
+        {
+          "who": "Owner of the list",
+          "role": "owner",
+          "phase": "After",
+          "say": "The first one worked: 2 left. The same email again.",
+          "url": "http://localhost:3900/settings",
+          "focus": [
+            {
+              "x": 277,
+              "y": 203,
+              "w": 726,
+              "h": 156
+            }
+          ],
+          "cursors": [
+            {
+              "kind": "type",
+              "x": 640,
+              "y": 255
+            },
+            {
+              "kind": "click",
+              "x": 360,
+              "y": 334
+            }
+          ],
+          "image": "invite-errors-3.webp"
+        },
+        {
+          "who": "Owner of the list",
+          "role": "owner",
+          "phase": "After",
+          "say": "Noam already has a package. No invite was used.",
+          "url": "http://localhost:3900/settings",
+          "focus": [
+            {
+              "x": 277,
+              "y": 328,
+              "w": 726,
+              "h": 29
+            },
+            {
+              "x": 277,
+              "y": 181,
+              "w": 726,
+              "h": 32
+            }
+          ],
+          "cursors": [],
+          "image": "invite-errors-4.webp"
+        },
+        {
+          "who": "Owner of the list",
+          "role": "owner",
+          "phase": "After",
+          "say": "After 10 emails that didn’t work, one more.",
+          "url": "http://localhost:3900/settings",
+          "focus": [
+            {
+              "x": 277,
+              "y": 229,
+              "w": 726,
+              "h": 182
+            }
+          ],
+          "cursors": [
+            {
+              "kind": "type",
+              "x": 640,
+              "y": 281
+            },
+            {
+              "kind": "click",
+              "x": 360,
+              "y": 386
+            }
+          ],
+          "image": "invite-errors-5.webp"
+        },
+        {
+          "who": "Owner of the list",
+          "role": "owner",
+          "phase": "Result",
+          "say": "Stopped until tomorrow, even for an email that would have worked.",
+          "url": "http://localhost:3900/settings",
+          "focus": [
+            {
+              "x": 277,
+              "y": 302,
+              "w": 726,
+              "h": 29
+            }
+          ],
+          "cursors": [],
+          "image": "invite-errors-6.webp"
+        }
+      ],
+      "changes": "An email without an account isn’t an error anymore (see “Invite someone who has no account”).",
+      "was": {
+        "version": 1,
+        "number": 33
+      }
+    },
+    {
+      "id": "earn-invite",
+      "section": "invites",
+      "title": "Earn another invite",
+      "checks": "Every 10 people in line for something on your lists earn one more invite, and the count starts over.",
+      "setup": [
+        "The owner has 2 invites, and 9 of 10 people toward the next."
+      ],
+      "steps": [
+        {
+          "who": "Owner of the list",
+          "role": "owner",
+          "phase": "Before",
+          "say": "The owner has 2 invites, at 9 of 10.",
+          "url": "http://localhost:3900/settings",
+          "focus": [
+            {
+              "x": 256,
+              "y": 220,
+              "w": 768,
+              "h": 339
+            }
+          ],
+          "cursors": [],
+          "image": "earn-invite-1.webp"
+        },
+        {
+          "who": "Guest: Dana",
+          "role": "guest",
+          "phase": "After",
+          "say": "Dana presses “I want this!” on the round chair. She is the tenth.",
+          "url": "http://localhost:3900/i/a945ea6d-048d-4347-859e-34b954104248",
+          "focus": [
+            {
+              "x": 123,
+              "y": 597,
+              "w": 159,
+              "h": 58
+            }
+          ],
+          "cursors": [
+            {
+              "kind": "click",
+              "x": 202,
+              "y": 625
+            }
+          ],
+          "image": "earn-invite-2.webp"
+        },
+        {
+          "who": "Owner of the list",
+          "role": "owner",
+          "phase": "Result",
+          "say": "3 invites now: the most someone can hold, so it doesn’t show a count.",
+          "url": "http://localhost:3900/settings",
+          "focus": [
+            {
+              "x": 256,
+              "y": 243,
+              "w": 768,
+              "h": 294
+            }
+          ],
+          "cursors": [],
+          "image": "earn-invite-3.webp"
+        }
+      ],
+      "changes": "At 10 people the count starts over.",
+      "was": {
+        "version": 1,
+        "number": 34
+      }
+    },
+    {
+      "id": "earn-once",
+      "section": "invites",
+      "title": "Each person counts once, and only while in line",
+      "checks": "Two items by one person are still one. Whoever leaves every line stops counting. “Only if no one else wants it” doesn’t count.",
+      "setup": [
+        "The owner has 2 invites, and 3 of 10 people toward the next."
+      ],
+      "steps": [
+        {
+          "who": "Owner of the list",
+          "role": "owner",
+          "phase": "Before",
+          "say": "The owner is at 3 of 10.",
+          "url": "http://localhost:3900/settings",
+          "focus": [
+            {
+              "x": 277,
+              "y": 376,
+              "w": 726,
+              "h": 29
+            }
+          ],
+          "cursors": [],
+          "image": "earn-once-1.webp"
+        },
+        {
+          "who": "Guest: Dana",
+          "role": "guest",
+          "phase": "After",
+          "say": "Dana gets in line for the round chair.",
+          "url": "http://localhost:3900/i/a945ea6d-048d-4347-859e-34b954104248",
+          "focus": [
+            {
+              "x": 123,
+              "y": 597,
+              "w": 159,
+              "h": 58
+            }
+          ],
+          "cursors": [
+            {
+              "kind": "click",
+              "x": 202,
+              "y": 625
+            }
+          ],
+          "image": "earn-once-2.webp"
+        },
+        {
+          "who": "Owner of the list",
+          "role": "owner",
+          "phase": "After",
+          "say": "4 of 10.",
+          "url": "http://localhost:3900/settings",
+          "focus": [
+            {
+              "x": 277,
+              "y": 376,
+              "w": 726,
+              "h": 29
+            }
+          ],
+          "cursors": [],
+          "image": "earn-once-3.webp"
+        },
+        {
+          "who": "Guest: Dana",
+          "role": "guest",
+          "phase": "After",
+          "say": "Dana gets in line for the red novel too.",
+          "url": "http://localhost:3900/i/065f5989-946b-43c8-97b2-f8abe0fff774",
+          "focus": [
+            {
+              "x": 123,
+              "y": 573,
+              "w": 159,
+              "h": 58
+            }
+          ],
+          "cursors": [
+            {
+              "kind": "click",
+              "x": 202,
+              "y": 601
+            }
+          ],
+          "image": "earn-once-4.webp"
+        },
+        {
+          "who": "Owner of the list",
+          "role": "owner",
+          "phase": "After",
+          "say": "Still 4: it is the same person.",
+          "url": "http://localhost:3900/settings",
+          "focus": [
+            {
+              "x": 277,
+              "y": 376,
+              "w": 726,
+              "h": 29
+            }
+          ],
+          "cursors": [],
+          "image": "earn-once-5.webp"
+        },
+        {
+          "who": "Guest: Dana",
+          "role": "guest",
+          "phase": "After",
+          "say": "Dana leaves the line for the novel.",
+          "url": "http://localhost:3900/i/065f5989-946b-43c8-97b2-f8abe0fff774",
+          "focus": [
+            {
+              "x": 397,
+              "y": 330,
+              "w": 486,
+              "h": 56
+            }
+          ],
+          "cursors": [
+            {
+              "kind": "click",
+              "x": 813,
+              "y": 427
+            }
+          ],
+          "image": "earn-once-6.webp"
+        },
+        {
+          "who": "Guest: Dana",
+          "role": "guest",
+          "phase": "After",
+          "say": "And the one for the chair.",
+          "url": "http://localhost:3900/i/a945ea6d-048d-4347-859e-34b954104248",
+          "focus": [
+            {
+              "x": 397,
+              "y": 330,
+              "w": 486,
+              "h": 56
+            }
+          ],
+          "cursors": [
+            {
+              "kind": "click",
+              "x": 813,
+              "y": 427
+            }
+          ],
+          "image": "earn-once-7.webp"
+        },
+        {
+          "who": "Owner of the list",
+          "role": "owner",
+          "phase": "After",
+          "say": "3 of 10 again: she isn’t in any line.",
+          "url": "http://localhost:3900/settings",
+          "focus": [
+            {
+              "x": 277,
+              "y": 376,
+              "w": 726,
+              "h": 29
+            }
+          ],
+          "cursors": [],
+          "image": "earn-once-8.webp"
+        },
+        {
+          "who": "Guest: Dana",
+          "role": "guest",
+          "phase": "After",
+          "say": "Dana presses “Only if no one else wants it”.",
+          "url": "http://localhost:3900/i/a945ea6d-048d-4347-859e-34b954104248",
+          "focus": [
+            {
+              "x": 282,
+              "y": 332,
+              "w": 281,
+              "h": 58
+            }
+          ],
+          "cursors": [
+            {
+              "kind": "click",
+              "x": 422,
+              "y": 360
+            }
+          ],
+          "image": "earn-once-9.webp"
+        },
+        {
+          "who": "Owner of the list",
+          "role": "owner",
+          "phase": "Result",
+          "say": "That doesn’t count: 3 of 10.",
+          "url": "http://localhost:3900/settings",
+          "focus": [
+            {
+              "x": 277,
+              "y": 376,
+              "w": 726,
+              "h": 29
+            }
+          ],
+          "cursors": [],
+          "image": "earn-once-10.webp"
+        }
+      ],
+      "changes": "A person counts once for all your items, not once for each. Whoever leaves every line stops counting.",
+      "was": {
+        "version": 1,
+        "number": 35
+      }
+    },
+    {
+      "id": "ask-package",
+      "section": "invites",
+      "title": "Ask for a package, and an admin gives any kind",
+      "checks": "Someone without an invite can ask, once a day. The admin sees who asked, gives an invite with a press, or goes to that user to give any other package.",
+      "setup": [],
+      "steps": [
+        {
+          "who": "Guest: Dana",
+          "role": "guest",
+          "phase": "Before",
+          "say": "Dana has no package and no invites. She writes why she wants one and presses “Send”.",
+          "url": "http://localhost:3900/settings",
+          "focus": [
+            {
+              "x": 256,
+              "y": 151,
+              "w": 768,
+              "h": 382
+            }
+          ],
+          "cursors": [
+            {
+              "kind": "type",
+              "x": 640,
+              "y": 384
+            },
+            {
+              "kind": "click",
+              "x": 315,
+              "y": 487
+            }
+          ],
+          "image": "ask-package-1.webp"
+        },
+        {
+          "who": "Guest: Dana",
+          "role": "guest",
+          "phase": "After",
+          "say": "It was sent, and she can ask again tomorrow.",
+          "url": "http://localhost:3900/settings",
+          "focus": [
+            {
+              "x": 277,
+              "y": 141,
+              "w": 726,
+              "h": 32
+            }
+          ],
+          "cursors": [],
+          "image": "ask-package-2.webp"
+        },
+        {
+          "who": "Admin",
+          "role": "admin",
+          "phase": "After",
+          "say": "The admin sees it under “Feedback”, with Dana’s email. “Give an invite” is still there, and the admin presses “Go to user”.",
+          "url": "http://localhost:3900/admin?tab=feedback",
+          "focus": [
+            {
+              "x": 123,
+              "y": 313,
+              "w": 1034,
+              "h": 168
+            }
+          ],
+          "cursors": [
+            {
+              "kind": "click",
+              "x": 664,
+              "y": 453
+            }
+          ],
+          "image": "ask-package-3.webp"
+        },
+        {
+          "who": "Admin",
+          "role": "admin",
+          "phase": "After",
+          "say": "The Users tab opens on Dana. The admin presses “Packages”.",
+          "url": "http://localhost:3900/admin?tab=users&q=dana%40example.com",
+          "focus": [
+            {
+              "x": 123,
+              "y": 329,
+              "w": 1042,
+              "h": 66
+            }
+          ],
+          "cursors": [
+            {
+              "kind": "click",
+              "x": 665,
+              "y": 362
+            }
+          ],
+          "image": "ask-package-4.webp"
+        },
+        {
+          "who": "Admin",
+          "role": "admin",
+          "phase": "After",
+          "say": "Every kind of package is here. The admin gives “Community”.",
+          "url": "http://localhost:3900/admin?tab=users&q=dana%40example.com",
+          "focus": [
+            {
+              "x": 207,
+              "y": 331,
+              "w": 866,
+              "h": 80
+            }
+          ],
+          "cursors": [
+            {
+              "kind": "click",
+              "x": 892,
+              "y": 391
+            }
+          ],
+          "image": "ask-package-5.webp"
+        },
+        {
+          "who": "Admin",
+          "role": "admin",
+          "phase": "After",
+          "say": "Dana has it.",
+          "url": "http://localhost:3900/admin?tab=users&q=dana%40example.com",
+          "focus": [
+            {
+              "x": 207,
+              "y": 189,
+              "w": 866,
+              "h": 153
+            }
+          ],
+          "cursors": [],
+          "image": "ask-package-6.webp"
+        },
+        {
+          "who": "Guest: Dana",
+          "role": "guest",
+          "phase": "Result",
+          "say": "And sees it on her profile.",
+          "url": "http://localhost:3900/settings",
+          "focus": [
+            {
+              "x": 256,
+              "y": 172,
+              "w": 768,
+              "h": 435
+            }
+          ],
+          "cursors": [],
+          "image": "ask-package-7.webp"
+        }
+      ],
+      "changes": "“Go to user” opens the person on the Users tab, where any package can be given.",
+      "was": {
+        "version": 1,
+        "number": 36
+      }
+    },
+    {
+      "id": "gift-link",
+      "section": "invites",
+      "title": "An invite link: how many may use it, and what it gives",
+      "checks": "An admin’s link gives the package once per person, up to its max uses (-1: no limit), and as many invites as the admin chose, until it is turned off.",
+      "setup": [],
+      "steps": [
+        {
+          "who": "Admin",
+          "role": "admin",
+          "phase": "Before",
+          "say": "Under “Packages”, the admin makes a link for one person, that also gives 2 invites.",
+          "url": "http://localhost:3900/admin?tab=packages",
+          "focus": [
+            {
+              "x": 102,
+              "y": 113,
+              "w": 1076,
+              "h": 571
+            }
+          ],
+          "cursors": [
+            {
+              "kind": "type",
+              "x": 640,
+              "y": 360
+            },
+            {
+              "kind": "type",
+              "x": 640,
+              "y": 442
+            },
+            {
+              "kind": "type",
+              "x": 640,
+              "y": 583
+            },
+            {
+              "kind": "click",
+              "x": 188,
+              "y": 638
+            }
+          ],
+          "image": "gift-link-1.webp"
+        },
+        {
+          "who": "Admin",
+          "role": "admin",
+          "phase": "After",
+          "say": "The link to send around, with how many used it.",
+          "url": "http://localhost:3900/admin?tab=packages",
+          "focus": [
+            {
+              "x": 123,
+              "y": 351,
+              "w": 1034,
+              "h": 78
+            }
+          ],
+          "cursors": [],
+          "image": "gift-link-2.webp"
+        },
+        {
+          "who": "Guest: Dana",
+          "role": "guest",
+          "phase": "After",
+          "say": "Dana opens it and presses “Take the invite”.",
+          "url": "http://localhost:3900/gift/NZFtH2TNjJPTxDrQERKy1Ori",
+          "focus": [
+            {
+              "x": 406,
+              "y": 72,
+              "w": 468,
+              "h": 276
+            }
+          ],
+          "cursors": [
+            {
+              "kind": "click",
+              "x": 640,
+              "y": 282
+            }
+          ],
+          "image": "gift-link-3.webp"
+        },
+        {
+          "who": "Guest: Dana",
+          "role": "guest",
+          "phase": "After",
+          "say": "She lands on My Lists, with 30 photos and 25 people.",
+          "url": "http://localhost:3900/studio",
+          "focus": [
+            {
+              "x": 123,
+              "y": 230,
+              "w": 1034,
+              "h": 30
+            }
+          ],
+          "cursors": [],
+          "image": "gift-link-4.webp"
+        },
+        {
+          "who": "Guest: Dana",
+          "role": "guest",
+          "phase": "After",
+          "say": "And has 2 invites to pass on.",
+          "url": "http://localhost:3900/settings",
+          "focus": [
+            {
+              "x": 256,
+              "y": 220,
+              "w": 768,
+              "h": 339
+            }
+          ],
+          "cursors": [],
+          "image": "gift-link-5.webp"
+        },
+        {
+          "who": "Guest: Noam",
+          "role": "guest",
+          "phase": "After",
+          "say": "Noam opens the same link and presses the button.",
+          "url": "http://localhost:3900/gift/NZFtH2TNjJPTxDrQERKy1Ori",
+          "focus": [
+            {
+              "x": 406,
+              "y": 72,
+              "w": 468,
+              "h": 276
+            }
+          ],
+          "cursors": [
+            {
+              "kind": "click",
+              "x": 640,
+              "y": 282
+            }
+          ],
+          "image": "gift-link-6.webp"
+        },
+        {
+          "who": "Guest: Noam",
+          "role": "guest",
+          "phase": "After",
+          "say": "It was already used by as many people as it allows.",
+          "url": "http://localhost:3900/gift/NZFtH2TNjJPTxDrQERKy1Ori",
+          "focus": [
+            {
+              "x": 423,
+              "y": 257,
+              "w": 434,
+              "h": 56
+            }
+          ],
+          "cursors": [],
+          "image": "gift-link-7.webp"
+        },
+        {
+          "who": "Admin",
+          "role": "admin",
+          "phase": "After",
+          "say": "The admin sees it was used once of 1, and turns it off.",
+          "url": "http://localhost:3900/admin?tab=packages",
+          "focus": [
+            {
+              "x": 123,
+              "y": 351,
+              "w": 1034,
+              "h": 78
+            }
+          ],
+          "cursors": [
+            {
+              "kind": "click",
+              "x": 1115,
+              "y": 390
+            }
+          ],
+          "image": "gift-link-8.webp"
+        },
+        {
+          "who": "Guest: Noam",
+          "role": "guest",
+          "phase": "Result",
+          "say": "Now it doesn’t work at all.",
+          "url": "http://localhost:3900/gift/NZFtH2TNjJPTxDrQERKy1Ori",
+          "focus": [
+            {
+              "x": 423,
+              "y": 257,
+              "w": 434,
+              "h": 32
+            }
+          ],
+          "cursors": [],
+          "image": "gift-link-9.webp"
+        }
+      ],
+      "changes": "New: “Max uses”, and how many invites the link gives.",
+      "was": {
+        "version": 1,
+        "number": 37
+      }
+    },
+    {
+      "id": "invite-settings",
+      "section": "invites",
+      "title": "Change what an invite gives",
+      "checks": "Admins choose the package an invite gives, how many invites people start with and can hold, how many people earn one, and how long an invite waits for someone without an account.",
+      "setup": [],
+      "steps": [
+        {
+          "who": "Admin",
+          "role": "admin",
+          "phase": "Before",
+          "say": "The admin sets 5 invites to start with, one more for every 4 people, at most 6, and 30 days to wait.",
+          "url": "http://localhost:3900/admin?tab=packages",
+          "focus": [
+            {
+              "x": 102,
+              "y": 92,
+              "w": 1076,
+              "h": 597
+            }
+          ],
+          "cursors": [
+            {
+              "kind": "type",
+              "x": 640,
+              "y": 294
+            },
+            {
+              "kind": "type",
+              "x": 640,
+              "y": 376
+            },
+            {
+              "kind": "type",
+              "x": 640,
+              "y": 482
+            },
+            {
+              "kind": "type",
+              "x": 640,
+              "y": 588
+            },
+            {
+              "kind": "click",
+              "x": 160,
+              "y": 643
+            }
+          ],
+          "image": "invite-settings-1.webp"
+        },
+        {
+          "who": "Admin",
+          "role": "admin",
+          "phase": "After",
+          "say": "The admin gives Dana an invite.",
+          "url": "http://localhost:3900/admin?tab=users&q=dana",
+          "focus": [
+            {
+              "x": 207,
+              "y": 331,
+              "w": 866,
+              "h": 80
+            }
+          ],
+          "cursors": [
+            {
+              "kind": "click",
+              "x": 277,
+              "y": 351
+            }
+          ],
+          "image": "invite-settings-2.webp"
+        },
+        {
+          "who": "Guest: Dana",
+          "role": "guest",
+          "phase": "Result",
+          "say": "She has 5 invites, earns one for every 4 people, up to 6, and an invite to someone new waits 30 days.",
+          "url": "http://localhost:3900/settings",
+          "focus": [
+            {
+              "x": 256,
+              "y": 220,
+              "w": 768,
+              "h": 339
+            }
+          ],
+          "cursors": [],
+          "image": "invite-settings-3.webp"
+        }
+      ],
+      "changes": "New: how many days an invite waits for someone without an account.",
+      "was": {
+        "version": 1,
+        "number": 38
+      }
+    }
+  ],
+  "removed": []
+}
